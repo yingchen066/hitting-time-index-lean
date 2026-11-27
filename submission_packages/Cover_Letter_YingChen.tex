@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+\pagestyle{empty}
+
+\begin{document}
+
+\textbf{Ying Chen}\\
+Independent Researcher, Wuhan, Hubei 430000, China\\
+Email: \texttt{yingchen066@gmail.com}\\
+ORCID: \texttt{0009-0006-1483-7524}
+
+\vspace{0.5em}
+November 27, 2026
+
+\vspace{0.5em}
+\textbf{To the Editors}\\
+\textit{Journal of Mathematical Chemistry} / \textit{MATCH Communications in Mathematical and in Computer Chemistry}
+
+\vspace{0.5em}
+\textbf{Subject:} Submission of original research article: \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Random-Walk Hitting Time Index''}
+
+\vspace{0.5em}
+Dear Editors,
+
+I am pleased to submit the enclosed manuscript, \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Random-Walk Hitting Time Index''}, for consideration for publication as an original research article.
+
+In 2025, Palacios (\textit{MATCH Commun.\ Math.\ Comput.\ Chem.}\ \textbf{93}, 499--507) introduced the random-walk hitting time index
+\[
+HT(G) = \sum_{\{u,v\} \subset V(G)} \max\bigl(\mathbb{E}_u T_v,\, \mathbb{E}_v T_u\bigr)
+\]
+as a probabilistic molecular descriptor. Subsequent investigations by He, Mao, Furtula, and Zhang (\textit{J.\ Math.\ Chem.}\ \textbf{64}, 2026, Art.~7), Orli\'c, Palacios, and Petojevi\'c (\textit{AppliedMath} \textbf{6}(6), 2026, 93), Palacios and Petojevi\'c (\textit{Mathematics} \textbf{14}(14), 2026, 2525), and Palacios, Tamura, Wiberg, and Petojevi\'c (\texttt{arXiv:2611.34295}, November 2026) established partial bounds, formulas for special graph families, and a restricted leaf-attachment monotonicity result, while leaving open the complete characterization of both extremal trees among all $n$-vertex trees: minimization by the star $S_n$ and maximization by the path $P_n$.
+
+The present manuscript resolves both open tree extremality conjectures unconditionally for every $n \ge 1$, together with exact characterization of all equality cases:
+\begin{enumerate}
+  \item \textbf{Exact Wiener--Transmission Gini Decomposition (Theorem~1):} Directly from the first-step Markov harmonic equations, we prove that for every $n$-vertex tree $T$,
+  \[
+  HT(T) = (n - 1) W(T) + G(\pi_T), \qquad G(\pi_T) := \sum_{\{u,v\} \subset V(T)} |\pi_T(u) - \pi_T(v)|,
+  \]
+  and extend this to arbitrary connected graphs via resistance-distance centrality.
+  \item \textbf{Unconditional Star-Minimizer Theorem (Theorem~2):} Every $n$-vertex tree ($n \ge 2$) satisfies $HT(T) \ge (n - 1)(n^2 - n - 1) = HT(S_n)$, with equality if and only if $T \cong S_n$, and strict gap $HT(T) \ge HT(S_n) + (n - 3)$ for all non-star trees on $n \ge 4$ vertices.
+  \item \textbf{Discovery of the $n = 36$ Non-Monotonicity Obstruction and Unconditional Path-Maximizer Theorem (Theorem~3):} We discover that $G(\pi_T)$ is \emph{not} monotone under centroid pendant-path merging---exhibiting an explicit $36$-vertex tree for which $\Delta G(\pi) = -10 < 0$---which explains why term-by-term approaches could not settle path maximality. Combining centroid branch extraction with a sharp universal piecewise-linear lower bound $f(z) \ge -pq|r - p - q - 2|$ and a $3$-point boundary evaluation on balanced spiders, we prove $\Delta HT > 0$ unconditionally across all centroid merges, yielding $HT(T) \le HT(P_n)$ with equality if and only if $T \cong P_n$, together with exact quartic closed forms for $G(\pi_{P_n})$ and $HT(P_n)$.
+  \item \textbf{Complete Machine-Checked Verification in Lean~4 + Mathlib:} Every definition, lemma, and main theorem in this paper ($4{,}587$ lines of Lean~4 code) has been formally verified from first principles with zero \texttt{sorry} placeholders and zero custom axioms, included as a self-contained supplementary archive.
+\end{enumerate}
+
+This manuscript is original, has not been published previously, and is not under consideration by any other journal. All code and formal proof artifacts are openly included in the supplementary material, and full AI-collaboration disclosure is provided in the Declarations section.
+
+Thank you very much for your time and consideration.
+
+Sincerely,
+
+\textbf{Ying Chen}\\
+Independent Researcher, Wuhan, Hubei, China\\
+\texttt{yingchen066@gmail.com}
+
+\end{document}

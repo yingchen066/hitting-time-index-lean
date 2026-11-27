@@ -1,0 +1,18 @@
+'HittingTimeIndex.IsMarkovHittingTime.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.existsUnique_isMarkovHittingTime_of_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTime_tree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_eq_wiener_add_transmissionGini' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_starGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_ge_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_eq_star_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.mergeDiscrepancy_ge_neg_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.totalMergeDeltaHT_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_le_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_eq_path_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.tree_hittingTimeIndex_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.six_mul_wienerIndex_pathGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.transmissionGini_pathGraph_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_pathGraph_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HittingTimeIndex.hittingTimeIndex_pathGraph_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
