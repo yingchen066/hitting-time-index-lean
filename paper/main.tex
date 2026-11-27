@@ -756,6 +756,9 @@ Corollary~\ref{cor:path-closed-form} & \texttt{hittingTimeIndex\_pathGraph\_even
 Running \texttt{lake build} and \texttt{lake env lean HittingTimeIndex/\allowbreak AxiomAudit.lean} confirms that the entire project compiles with zero errors and zero warnings, and that every theorem depends solely on Lean~4's three standard foundational axioms \texttt{[propext, Classical.choice,\allowbreak\ Quot.sound]}---with zero \texttt{sorryAx}, zero custom axioms, and zero kernel reflection (\texttt{Lean.\allowbreak ofReduceBool}).
 }
 
+\section*{Acknowledgements}
+During the preparation of this work, the author used \textbf{Antigravity v2.35.2 powered by Gemini~4 Carbon (High)} (Google DeepMind) to assist with literature synthesis, exploratory symbolic computations (including identification of the $n = 36$ counterexample in Proposition~\ref{prop:n36-counterexample}), Lean~4 formal proof code generation, and \LaTeX{} manuscript drafting and language editing. The author directed all research objectives, problem formulation, and mathematical methodology, independently reviewed and verified every mathematical proof, calculation, and Lean~4 formalization (all formal proofs being additionally machine-checked by the Lean~4 kernel with zero \texttt{sorry} axioms), and assumes full responsibility for the accuracy, originality, and integrity of the entire work.
+
 \section*{Declarations}
 
 \subsection*{Data and Code Availability}
@@ -763,9 +766,6 @@ No empirical datasets were generated or analyzed. The complete, self-contained L
 
 \subsection*{Competing Interests}
 The author declares no competing financial or non-financial interests.
-
-\subsection*{AI Collaboration Disclosure}
-In accordance with publisher transparency policies on artificial intelligence in mathematical research, the author discloses that \emph{Antigravity} (an agentic research assistant developed by Google DeepMind) assisted in literature synthesis, exploratory symbolic experimentation (including identification of the $n = 36$ counterexample in Proposition~\ref{prop:n36-counterexample}), proof structuring, manuscript drafting, and interactive formalization in Lean~4 + Mathlib. All mathematical claims and proofs were independently checked by the Lean~4 kernel and reviewed by the author, who takes full responsibility for the content of this work.
 
 \begin{thebibliography}{99}
 
