@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\pagestyle{empty}
+
+\begin{document}
+
+\textbf{Ying Chen}\\
+Independent Researcher, Wuhan, Hubei 430000, P. R. China\\
+Email: \texttt{yingchen066@gmail.com}\\
+ORCID: \texttt{0009-0006-1483-7524}
+
+\vspace{0.4em}
+November 27, 2026
+
+\vspace{0.4em}
+\textbf{Prof.\ Ivan Gutman}, Editor-in-Chief\\
+\textbf{Prof.\ Boris Furtula}, Managing Editor\\
+\textit{MATCH Communications in Mathematical and in Computer Chemistry}\\
+Faculty of Science, University of Kragujevac, Serbia (\texttt{match@pmf.kg.ac.rs})
+
+\vspace{0.4em}
+\textbf{Subject:} Submission of camera-ready manuscript: \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Hitting Time Index''} (Standard free-of-charge publication)
+
+\vspace{0.4em}
+Dear Professor Gutman and Professor Furtula,
+
+I am pleased to submit the enclosed camera-ready manuscript, \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Hitting Time Index''}, prepared strictly in the official \textit{MATCH} \LaTeX{} template (both \texttt{.pdf} and \texttt{.tex} source attached), for consideration for regular (free-of-charge) publication in \textit{MATCH Communications in Mathematical and in Computer Chemistry}.
+
+In \textit{MATCH} \textbf{93} (2025) 499--507, Palacios introduced the random-walk hitting time index $\mathrm{HT}(G) = \sum_{\{u,v\} \subset V(G)} \max(\mathbb{E}_u T_v, \mathbb{E}_v T_u)$ as a probabilistic molecular descriptor. Subsequent investigations by He, Mao, Furtula, and Zhang (\textit{J.\ Math.\ Chem.}\ \textbf{64} (2026) \#7), Orli\'c, Palacios, and Petojevi\'c (\textit{AppliedMath} \textbf{6} (2026) \#93), Palacios and Petojevi\'c (\textit{Mathematics} \textbf{14} (2026) \#2525), and Palacios, Tamura, Wiberg, and Petojevi\'c (\texttt{arXiv:2611.34295}, November 2026) established bounds and formulas for special graph families while leaving open the complete characterization of both extremal trees among all $n$-vertex trees: minimization by the star $S_n$ and maximization by the path $P_n$.
+
+The submitted manuscript resolves both open tree extremality problems unconditionally for every $n \ge 1$ and evaluates $\mathrm{HT}(T)$ as a molecular structure descriptor for alkanes:
+\begin{enumerate}
+  \item \textbf{Exact Wiener--Transmission Gini Decomposition (Theorem~1):} Directly from the first-step Markov harmonic equations, we prove $\mathrm{HT}(T) = (n - 1) W(T) + G(\pi_T)$, where $G(\pi_T) = \sum_{\{u,v\}} |\pi_T(u) - \pi_T(v)|$ is the unnormalized Gini mean difference of vertex transmissions.
+  \item \textbf{Unconditional Star-Minimizer and Path-Maximizer Theorems (Theorems~2 \& 3):} We prove $\mathrm{HT}(S_n) \le \mathrm{HT}(T) \le \mathrm{HT}(P_n)$ with exact equality iff $T \cong S_n$ and $T \cong P_n$, respectively, uncover an $n = 36$ counterexample showing that $G(\pi_T)$ is \emph{not} monotone under centroid leaf-merging ($\Delta G = -10 < 0$), and derive exact quartic closed forms on $P_n$.
+  \item \textbf{Isomer-Discriminating Power on Alkanes (Section~6):} Across constitutional isomers of alkanes ($\mathrm{C}_n\mathrm{H}_{2n+2}$), $\mathrm{HT}(T)$ is uniquely maximized by normal alkanes, splits all Wiener-degenerate pairs in heptanes and octanes to achieve \textbf{$18/18$ complete isomer discrimination across all octanes ($\mathrm{C_8H_{18}}$)} (and $23/23$ across all $8$-vertex trees), and raises isomer discrimination in nonanes from $16/35$ ($W$) to $30/35$ and in decanes from $40/75$ ($W$) to $68/75$.
+  \item \textbf{Machine-Checked Verification in Lean~4:} Every mathematical theorem in Sections~1--5 ($4{,}587$ lines of Lean~4 + Mathlib code) has been formally verified from first principles with zero \texttt{sorry} placeholders and zero custom axioms.
+\end{enumerate}
+
+This manuscript is original, has not been published previously, and is not under consideration by any other journal. All references have been verified and formatted alphabetically according to \textit{MATCH} guidelines.
+
+Thank you very much for your time and consideration.
+
+Sincerely,
+
+\textbf{Ying Chen}\\
+Independent Researcher, Wuhan, Hubei 430000, P. R. China\\
+\texttt{yingchen066@gmail.com}
+
+\end{document}

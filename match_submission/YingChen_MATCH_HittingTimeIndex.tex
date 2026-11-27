@@ -1,0 +1,580 @@
+\documentclass[a5paper, 10pt]{article}
+
+
+\usepackage{cite, amsmath, amssymb, booktabs, lastpage, graphicx, float}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{geometry}
+\geometry{margin=1.5cm,a5paper,twoside,inner=2cm}
+
+\usepackage{setspace}
+
+
+\usepackage{amsthm}
+
+%\usepackage[
+%			type={CC},
+%			modifier={by},
+%			version={4.0},
+%			imagewidth=5em,
+%			imagedistance=5em,
+%			]{doclicense}
+%
+%\makeatletter
+%	\def\blfootnote{\gdef\@thefnmark{}\@footnotetext}
+%\makeatother
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{corollary}{Corollary}
+\renewcommand{\qedsymbol}{\rule{.7em}{.7em}}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{note}{Note}
+\newtheorem{case}{Case}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+%% Changing the title, author, etc.
+\usepackage{graphicx}
+\makeatletter
+\renewcommand{\maketitle}{
+	\begin{center}
+    \rule[.2em]{\textwidth}{0.353mm}
+		\begin{minipage}[m]{0.35\textwidth}
+			{\scriptsize
+				\begin{center}
+					\textsf{\textbf{\huge MATCH}\\
+						\textit{Communications in Mathematical\\
+							and in Computer Chemistry}
+					}
+			\end{center}}
+		\end{minipage}\hfill
+		\begin{minipage}[m]{0.65\textwidth}
+			\begin{flushright}
+				\baselineskip=10px
+				{\scriptsize\sffamily{\itshape  MATCH Commun. Math. Comput. Chem.}
+				\textbf{\vol{}}
+				(\pubyear)
+					\thepage--\pageref{LastPage}}\\
+				{\scriptsize\sffamily {\bfseries ISSN:} 0340--6253}\\
+				{\scriptsize\sffamily \textbf{doi:} \doi{10.46793/match.\vol-\num.\id}}
+			\end{flushright}
+		\end{minipage}
+		\rule[1em]{\textwidth}{.353mm}
+		\baselineskip=0.30in
+		{\Large\bfseries \@title} \par
+		\vspace{5mm}
+		\baselineskip=0.2in
+		{\large\bfseries \@author}\par
+		\vspace{1mm}
+		{\it \@address} \par
+		{\small\tt \@email} \par
+		\vspace{3mm}
+		{\small (Received \@date)} \par
+	\end{center}
+	\vspace{3mm}
+}
+\newcommand{\address}[1]{\def\@address{#1}}
+\newcommand{\email}[1]{\def\@email{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+%\title{}
+%\author{}
+%\address{}
+%\email{}
+
+
+\newcommand{\vol}{00}
+\newcommand{\num}{00}
+\newcommand{\pubyear}{0000}
+\newcommand{\id}{xxxxx}
+%%setting page-number
+\setcounter{page}{1}
+
+
+\thispagestyle{empty}
+\makeatother
+
+%% Making << \acknowledgment >> command
+\newcommand{\acknowledgment}[1]{\vspace{5mm}\singlespacing
+	{\noindent\textbf{\textit{Acknowledgment\/}:} #1}
+}
+
+%% Setting page numbers
+\usepackage{fancyhdr}
+
+%% now reset the headers and footers
+\fancyhead{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{.3pt}
+\voffset = 18pt
+\headsep = 3pt
+
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+
+\usepackage[margin=1cm,%
+			font=footnotesize,%
+			format=hang,%
+			labelsep=period,%
+			labelfont=bf]{caption}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PLACE ADDITIONAL PACKAGES HERE (if it is needed):
+
+\usepackage{mathtools}
+\usepackage{enumitem}
+\emergencystretch=1.6em
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\HT}{HT}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% make the odd pages have the section name on the top right
+\fancyhead[RO]{\footnotesize \thepage}
+%% make the even pages have the chapter name on the top left
+\fancyhead[LE]{\footnotesize \thepage}
+
+%% making page-numbers visible
+\pagestyle{fancy}
+
+
+
+
+% YOU MAY ADD SOME ADDITIONAL LATEX PACKAGES TO THE PREAMBLE, BUT DO NOT MODIFY
+% THE EXISTING CODE ABOVE THIS LINE.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\title{Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Hitting Time Index}
+\author{Ying Chen\footnote{Corresponding author. ORCID: 0009-0006-1483-7524.}}
+
+\address{Independent Researcher, Wuhan, Hubei 430000, P. R. China}
+
+\email{yingchen066@gmail.com}
+
+\date{November 27, 2026}
+
+% No keywords!
+% No Mathematics Subject Classification!
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a finite simple connected molecular graph $G = (V, E)$, let $\E_u T_v$ denote the expected hitting time of vertex $v$ for the simple random walk started at $u$. The hitting time index $\HT(G) = \sum_{\{u,v\} \subset V} \max(\E_u T_v, \E_v T_u)$, introduced in 2025 as a probabilistic molecular descriptor, has recently been studied across special graph classes and partial edge operations, while the complete identification of both extremal trees among all $n$-vertex trees---minimization by the star $S_n$ and maximization by the path $P_n$---remained open. In this paper, we resolve both tree extremality problems unconditionally for every $n \ge 1$ with exact equality characterizations. First, from the first-step Markov harmonic equations, we establish the exact identity $\HT(T) = (n - 1) W(T) + G(\pi_T)$, where $W(T)$ is the Wiener index and $G(\pi_T) = \sum_{\{u,v\}} |\pi_T(u) - \pi_T(v)|$ is the unnormalized Gini mean difference of vertex transmissions $\pi_T(u) = \sum_{x \in V} d_T(u,x)$. Second, we prove $\HT(T) \ge (n - 1)(n^2 - n - 1) = \HT(S_n)$ for all $n \ge 2$, with equality if and only if $T \cong S_n$, and establish $\HT(T) \ge \HT(S_n) + (n - 3)$ for all non-star trees on $n \ge 4$ vertices. Third, we show that $G(\pi_T)$ is not monotone under centroid pendant-path merging---exhibiting an explicit $36$-vertex tree with $\Delta G(\pi) = -10 < 0$---and overcome this obstruction via a universal piecewise-linear lower bound and a three-point balanced-spider evaluation to prove $\HT(T) \le \HT(P_n)$ with equality if and only if $T \cong P_n$, together with exact quartic closed forms on $P_n$. Applied to constitutional isomers of alkanes ($\mathrm{C}_n\mathrm{H}_{2n+2}$), $\HT(T)$ is uniquely maximized by normal alkanes, splits Wiener-degenerate skeletons to achieve complete $18/18$ isomer discrimination across all octanes ($\mathrm{C_8H_{18}}$), and substantially reduces isomer degeneracy in nonanes and decanes. All mathematical theorems are machine-checked from first principles in Lean~4 with Mathlib with zero unproven assumptions.
+\end{abstract}
+
+\onehalfspacing
+
+\section{Introduction}
+
+In mathematical chemistry, the carbon-atom skeleton of a saturated hydrocarbon or general molecule is represented by a finite simple connected graph $G = (V, E)$ on $n = |V|$ vertices, upon which topological descriptors map molecular connectivity to numerical invariants~\cite{BuckleyHarary1990, GutmanPolansky1986, Wiener1947}. Let $(X_t)_{t \ge 0}$ be the simple random walk on $G$ transitioning from $u \in V$ to each neighbor $w \in N_G(u)$ with probability $1/\deg_G(u)$, and let $\E_u T_v$ denote the expected first hitting time $T_v = \inf\{t \ge 0 : X_t = v\}$ started at $X_0 = u$~\cite{DoyleSnell1984}. Because $\E_u T_v$ and $\E_v T_u$ differ in general whenever $G$ is irregular, Palacios~\cite{Palacios2025} recently introduced the \emph{hitting time index}
+\begin{equation}\label{eq:HT-def}
+\HT(G) = \sum_{\{u,v\} \subset V} \max\bigl(\E_u T_v,\, \E_v T_u\bigr)
+\end{equation}
+as a probabilistic molecular descriptor, proving the two-sided electrical bound $|E| R(G) \le \HT(G) \le 2|E| R(G)$ in terms of the Kirchhoff index $R(G) = \sum_{\{u,v\}} R_{uv}$~\cite{Palacios2001, Palacios2025}.
+
+Acyclic molecular graphs---trees $T$ on $n$ vertices, whose chemical realizations with maximum degree $\Delta(T) \le 4$ represent constitutional isomers of alkanes $\mathrm{C}_n\mathrm{H}_{2n+2}$---have been the central focus of subsequent work in 2026. He, Mao, Furtula, and Zhang~\cite{HeMaoFurtulaZhang2026} investigated $\HT(T)$ on trees, derived closed-form expressions for bistars and brooms, and obtained lower bounds in terms of the Harary and generalized Wiener indices. Orli\'c, Palacios, and Petojevi\'c~\cite{OrlicPalaciosPetojevic2026} established exact formulas and cubic-to-quartic growth transitions on broom graphs $B_{n,d}$. Palacios and Petojevi\'c~\cite{PalaciosPetojevic2026} proved monotonicity under a restricted single-leaf transfer ($q = 1$) at the end of a pendant path of length $k$ subject to $n \ge 2k + 2$. Most recently, Palacios, Tamura, Wiberg, and Petojevi\'c~\cite{PalaciosTamuraWibergPetojevic2026} proved $\HT(T) \ge W_2(T)$ on trees, showed that $K_n$ uniquely minimizes $\HT(G)$ among all connected $n$-vertex graphs, disproved $P_n$-maximality over general graphs via lollipop graphs ($L(6,4)$ satisfies $\HT(L(6,4)) = 224 > 223 = \HT(P_6)$), and explicitly noted that maximization of $\HT(T)$ among $n$-vertex trees by the path $P_n$ remains open.
+
+In this paper, we resolve \emph{both} open tree extremality conjectures unconditionally for all $n \ge 1$, characterize all equality cases, evaluate $\HT(T)$ across alkane isomer series, and accompany the proofs with a complete $4{,}587$-line formalization in the Lean~4 theorem prover~\cite{Mathlib2020, MouraUllrich2021}.
+
+For a connected graph $G = (V, E)$, let $d_G(u,v)$ denote shortest-path distance, let
+\[
+\pi_G(u) = \sum_{x \in V} d_G(u,x), \qquad
+W(G) = \sum_{\{u,v\} \subset V} d_G(u,v) = \frac{1}{2}\sum_{u \in V} \pi_G(u)
+\]
+denote the \emph{vertex transmission} of $u$ and the \emph{Wiener index} of $G$, and define the \emph{Transmission Gini index}
+\begin{equation}\label{eq:Gini-def}
+G(\pi_G) = \sum_{\{u,v\} \subset V} |\pi_G(u) - \pi_G(v)|
+= \frac{1}{2}\sum_{u \in V}\sum_{v \in V} |\pi_G(u) - \pi_G(v)|.
+\end{equation}
+
+Our main mathematical results are as follows.
+
+\begin{theorem}\label{thm:decomp}
+Let $T = (V, E)$ be a finite tree on $n = |V| \ge 1$ vertices. For all $u, v \in V$,
+\begin{equation}\label{eq:tree-ht}
+\E_u T_v = (n - 1) d_T(u,v) + \pi_T(v) - \pi_T(u).
+\end{equation}
+Consequently, $\max(\E_u T_v, \E_v T_u) = (n - 1) d_T(u,v) + |\pi_T(u) - \pi_T(v)|$, and
+\begin{equation}\label{eq:HT-decomp}
+\HT(T) = (n - 1) W(T) + G(\pi_T).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:star}
+Let $T$ be a finite tree on $n \ge 2$ vertices, and let $S_n$ be the $n$-vertex star graph. Then
+\begin{equation}\label{eq:star-bound}
+\HT(T) \ge \HT(S_n) = (n - 1)(n^2 - n - 1),
+\end{equation}
+with equality if and only if $T \cong S_n$. Moreover, every non-star tree has $n \ge 4$ vertices and satisfies
+\begin{equation}\label{eq:star-gap}
+\HT(T) \ge (n - 1)(n^2 - n - 1) + (n - 3).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:path}
+Let $T$ be a finite tree on $n \ge 1$ vertices, and let $P_n$ be the $n$-vertex path graph. Then
+\begin{equation}\label{eq:path-bound}
+\HT(T) \le \HT(P_n),
+\end{equation}
+with equality if and only if $T \cong P_n$.
+\end{theorem}
+
+\begin{corollary}
+For every integer $n \ge 1$, the path graph $P_n$ satisfies $G(\pi_{P_{n+2}}) - G(\pi_{P_n}) = \frac{1}{3}n(n+1)(n+2)$, yielding the exact quartic closed forms
+\begin{align}
+G(\pi_{P_n}) &= \left\lfloor \frac{n^2(n^2 - 4) + 3}{24} \right\rfloor =
+\begin{cases}
+\dfrac{n^2(n^2 - 4)}{24}, & \text{$n$ even}, \\[6pt]
+\dfrac{(n^2 - 1)(n^2 - 3)}{24}, & \text{$n$ odd},
+\end{cases} \label{eq:G-path}\\[4pt]
+\HT(P_n) &= \left\lfloor \frac{n(5n^3 - 4n^2 - 8n + 4) + 3}{24} \right\rfloor \nonumber\\
+&= \begin{cases}
+\dfrac{n(5n^3 - 4n^2 - 8n + 4)}{24}, & \text{$n$ even}, \\[6pt]
+\dfrac{(n^2 - 1)(5n^2 - 4n - 3)}{24}, & \text{$n$ odd}.
+\end{cases} \label{eq:HT-path}
+\end{align}
+\end{corollary}
+
+A key structural phenomenon uncovered during the proof of Theorem~\ref{thm:path} (Proposition~\ref{prop:n36}) is that \emph{$G(\pi_T)$ is not monotone under centroid pendant-path merging}: while $\Delta G(\pi) \ge 0$ holds for all $4 \le n \le 35$, at $n = 36$ merging two pendant leaves on a non-centroid branching vertex can strictly decrease $G(\pi_T)$ by $\Delta G = -10 < 0$ ($66{,}882 \to 66{,}872$). This explains why term-by-term monotonicity fails and necessitates our coupled discrepancy bound in Section~\ref{sec:merge}.
+
+\section{Markov Harmonic Equations and Proof of Theorem~\ref{thm:decomp}}\label{sec:decomp}
+
+A function $H : V \times V \to \R$ on a finite graph $G = (V, E)$ satisfies the \emph{first-step Markov hitting-time equations} if $H(v,v) = 0$ for all $v \in V$ and
+\begin{equation}\label{eq:harmonic}
+\deg_G(u)\, H(u,v) = \deg_G(u) + \sum_{w \in N_G(u)} H(w,v) \qquad (u \ne v).
+\end{equation}
+On any connected graph with $|V| \ge 2$, $\deg_G(u) \ge 1$ everywhere, so~\eqref{eq:harmonic} is equivalent to $\E_u T_v = 1 + \frac{1}{\deg_G(u)} \sum_{w \in N_G(u)} \E_w T_v$~\cite{DoyleSnell1984}.
+
+\begin{lemma}\label{lem:unique}
+On any finite connected graph $G = (V, E)$, the system~\eqref{eq:harmonic} with $H(v,v) = 0$ has at most one solution $H : V \times V \to \R$.
+\end{lemma}
+
+\begin{proof}
+Fix $v \in V$ and let $\delta(u) = H_1(u,v) - H_2(u,v)$ attain its maximum $M$ at $u_0 \in V$. If $M > 0$, then for any $x \in V$ with $\delta(x) = M$ we have $x \ne v$ (since $\delta(v) = 0$), so subtracting~\eqref{eq:harmonic} gives $\sum_{w \in N_G(x)} (M - \delta(w)) = 0$ with non-negative summands, forcing $\delta(w) = M$ for all $w \in N_G(x)$. Propagating along a walk from $u_0$ to $v$ yields $\delta(v) = M > 0$, a contradiction. Thus $H_1 \le H_2$, and by symmetry $H_1 = H_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:step}
+In a finite tree $T = (V, E)$, for any $u \ne v$ there is a unique neighbor $w_0 \in N_T(u)$ with $d_T(w_0,v) = d_T(u,v) - 1$, while every $w \in N_T(u) \setminus \{w_0\}$ satisfies $d_T(w,v) = d_T(u,v) + 1$. Hence
+\begin{equation}\label{eq:neigh-dist}
+\sum_{w \in N_T(u)} d_T(w,v) = \deg_T(u)\, d_T(u,v) + \deg_T(u) - 2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $P = (u, w_0, \dots, v)$ be the unique simple path from $u$ to $v$ in $T$, so $d_T(w_0,v) = d_T(u,v) - 1$. For $w \in N_T(u) \setminus \{w_0\}$, let $Q$ be the unique path from $w$ to $v$. If $u \in Q$ then $d_T(w,v) = 1 + d_T(u,v)$; if $u \notin Q$, prepending $uw$ to $Q$ would give a second simple path from $u$ to $v$, impossible in a tree. Summing over $N_T(u)$ gives~\eqref{eq:neigh-dist}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decomp}]
+Set $F(u,v) = (n - 1) d_T(u,v) + \pi_T(v) - \pi_T(u)$, so $F(v,v) = 0$. Fix $u \ne v$. Summing~\eqref{eq:neigh-dist} over $x \in V \setminus \{u\}$ and using $\sum_{w \in N_T(u)} d_T(w,u) = \deg_T(u)$ gives
+\begin{align}
+\sum_{w \in N_T(u)} \pi_T(w)
+&= \deg_T(u) + \sum_{x \in V \setminus \{u\}} \bigl(\deg_T(u)\, d_T(u,x) + \deg_T(u) - 2\bigr) \nonumber\\
+&= \deg_T(u)\, \pi_T(u) + n \deg_T(u) - 2(n - 1). \label{eq:neigh-pi}
+\end{align}
+Substituting~\eqref{eq:neigh-dist} and~\eqref{eq:neigh-pi} into the right-hand side of~\eqref{eq:harmonic} yields
+\begin{align*}
+\MoveEqLeft \deg_T(u) + \sum_{w \in N_T(u)} F(w,v) \\
+&= \deg_T(u) + (n - 1)\bigl(\deg_T(u)\, d_T(u,v) + \deg_T(u) - 2\bigr) \\
+&\quad + \deg_T(u)\, \pi_T(v) - \bigl(\deg_T(u)\, \pi_T(u) + n \deg_T(u) - 2(n - 1)\bigr) \\
+&= \deg_T(u)\, F(u,v).
+\end{align*}
+By Lemma~\ref{lem:unique}, $\E_u T_v = F(u,v)$. Since $\max(A - \Delta, A + \Delta) = A + |\Delta|$, we obtain $\max(\E_u T_v, \E_v T_u) = (n - 1)d_T(u,v) + |\pi_T(u) - \pi_T(v)|$, and summing over $\{u,v\} \subset V$ gives~\eqref{eq:HT-decomp}.
+\end{proof}
+
+\begin{remark}
+On an arbitrary connected graph $G = (V, E)$ with $m = |E|$ edges and effective resistances $R_{uv}$, Tetali's formula~\cite{Chandra1989, ChenZhang2004, Tetali1991} $\E_u T_v = m R_{uv} + \frac{1}{2}(R_{\deg}(v) - R_{\deg}(u))$, where $R_{\deg}(u) = \sum_{x \in V} \deg_G(x) R_{ux}$, immediately yields the general decomposition
+\[
+\HT(G) = m R(G) + \frac{1}{2} \sum_{\{u,v\} \subset V} |R_{\deg}(u) - R_{\deg}(v)|.
+\]
+Thus $\HT(G) \ge m R(G)$ with equality whenever $G$ is regular or vertex-transitive (recovering $\HT(K_n) = \frac{1}{2}n(n-1)^2$~\cite{PalaciosTamuraWibergPetojevic2026}).
+\end{remark}
+
+\section{Proof of the Star-Minimizer Theorem}\label{sec:star}
+
+On the star $S_n$ ($n \ge 2$) with center $r$, $\pi_{S_n}(r) = n - 1$ and $\pi_{S_n}(u) = 2n - 3$ for each of the $n - 1$ leaves $u \ne r$. Hence $W(S_n) = (n - 1)^2$, $G(\pi_{S_n}) = (n - 1)(n - 2)$, and Theorem~\ref{thm:decomp} gives
+\[
+\HT(S_n) = (n - 1)(n - 1)^2 + (n - 1)(n - 2) = (n - 1)(n^2 - n - 1).
+\]
+Every tree on $n \in \{2, 3\}$ vertices is isomorphic to $S_n$. Suppose now that $T = (V, E)$ has no vertex of degree $n - 1$; then $n \ge 4$ and $\max_{v \in V} \deg_T(v) \le n - 2$.
+
+\begin{lemma}\label{lem:star-bounds}
+Let $T = (V, E)$ be an $n$-vertex tree ($n \ge 4$) with maximum degree at most $n - 2$. Then
+\[
+W(T) \ge (n - 1)^2 + (n - 3) \qquad \text{and} \qquad G(\pi_T) \ge 2(n - 2).
+\]
+\end{lemma}
+
+\begin{proof}
+Partition $V \times V$ into $D_0$ ($d = 0$, $|D_0| = n$), $D_1$ ($d = 1$, $|D_1| = 2n - 2$), $D_2$ ($d = 2$), and $D_{\ge 3}$ ($d \ge 3$). In a tree, $|D_2| = \sum_{w \in V} \deg_T(w)(\deg_T(w) - 1) = \sum_{w \in V} \deg_T(w)^2 - 2(n - 1)$. Setting $x_w = \deg_T(w) - 1 \ge 0$, we have $\sum_{w \in V} x_w = n - 2 =: K \ge 2$ and $x_w \le K - 1$ for all $w$. Either $x_{w_0} = K - 1$ for some $w_0$ (leaving a single $1$ among $w \ne w_0$, so $\sum x_w^2 = (K - 1)^2 + 1$), or $x_w \le K - 2$ for all $w$ (so $\sum x_w^2 \le K(K - 2) = (K - 1)^2 - 1$). In both cases $\sum x_w^2 \le (n - 3)^2 + 1$, whence $\sum \deg_T(w)^2 \le n^2 - 3n + 6$ and $|D_2| \le n^2 - 5n + 8$. Consequently,
+\begin{align*}
+2 W(T) &\ge |D_1| + 2|D_2| + 3(n^2 - |D_0| - |D_1| - |D_2|) \\
+&= 3n^2 - 3n - 4(n - 1) - |D_2| \\
+&\ge 2n^2 - 2n - 4 = 2\bigl((n - 1)^2 + (n - 3)\bigr).
+\end{align*}
+
+For $G(\pi_T)$, let $L = \{\ell \in V : \deg_T(\ell) = 1\}$ be the leaf set and $I = V \setminus L$. Since $n \ge 4$, $T$ has at least two distinct leaves $\ell_1 \ne \ell_2$, and their unique neighbors $u_1, u_2$ lie in $I$ (otherwise $|V| = 2$). For each $k \in \{1, 2\}$, $\pi_T(\ell_k) - \pi_T(u_k) = (n - 1) - 1 = n - 2$. Because $\{\ell_1, u_1\} \cap L = \{\ell_1\} \ne \{\ell_2\} = \{\ell_2, u_2\} \cap L$, the two unordered pairs $\{\ell_1, u_1\}$ and $\{\ell_2, u_2\}$ are distinct even if $u_1 = u_2$, contributing $(n - 2) + (n - 2) = 2(n - 2)$ to $G(\pi_T)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:star}]
+If $T$ has a vertex of degree $n - 1$, then $T \cong S_n$ and $\HT(T) = \HT(S_n)$. Otherwise $n \ge 4$ and Lemma~\ref{lem:star-bounds} with Theorem~\ref{thm:decomp} gives
+\begin{align*}
+\HT(T) &\ge (n - 1)\bigl((n - 1)^2 + n - 3\bigr) + 2(n - 2) \\
+&= (n - 1)(n^2 - n - 1) + (n - 3) > \HT(S_n),
+\end{align*}
+establishing both~\eqref{eq:star-gap} and the equality condition $T \cong S_n$.
+\end{proof}
+
+\section{Pendant-Path Merging, the \texorpdfstring{$n = 36$}{n = 36} Obstruction, and \texorpdfstring{$\Delta\HT > 0$}{Delta HT > 0}}\label{sec:merge}
+
+Let $T = (V, E)$ be an $n$-vertex tree with a vertex $v \in V$ of degree $\deg_T(v) \ge 3$ carrying two disjoint pendant path arms $A = (a_1, \dots, a_p)$ and $B = (b_1, \dots, b_q)$ ($p \ge q \ge 1$) attached at $v$, so $\deg_T(a_i) = 2$ ($i < p$), $\deg_T(a_p) = 1$, and analogously for $B$. Set $R = V \setminus (A \cup B)$ and $r = |R| = n - p - q \ge 2$. Define the merged graph $T' = (T - v b_1) + a_p b_1$, which concatenates $B$ onto $a_p$ to form a single pendant arm $C = (c_1, \dots, c_{p+q}) = (a_1, \dots, a_p, b_1, \dots, b_q)$ at $v$, reducing the branch excess $E(T) := \sum_{u \in V} \max(\deg_T(u) - 2, 0)$ by $E(T') = E(T) - 1$.
+
+\begin{lemma}\label{lem:merge-formula}
+Under the pendant-path merge $T \mapsto T'$ above:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $\pi_T(a_i) - \pi_T(v) = \alpha_i := i(n - 2p + i - 1)$ ($1 \le i \le p$) and $\pi_T(b_j) - \pi_T(v) = \beta_j := j(n - 2q + j - 1)$ ($1 \le j \le q$).
+  \item For every $x \in R$, $\pi_{T'}(x) = \pi_T(x) + pq$, and $\pi_{T'}(c_k) - \pi_{T'}(v) = \gamma_k := k(n - 2(p + q) + k - 1)$ ($1 \le k \le p + q$).
+  \item $W(T') - W(T) = (r - 1)pq$. Setting $z_x = \pi_T(x) - \pi_T(v)$ for $x \in R$ and defining
+  \begin{equation}\label{eq:f-def}
+  f(z) := \sum_{k=1}^{p+q} |z - \gamma_k| - \sum_{i=1}^p |z - \alpha_i| - \sum_{j=1}^q |z - \beta_j| \qquad (z \in \R),
+  \end{equation}
+  we have the exact variation formula
+  \begin{align}\label{eq:delta-ht}
+  \HT(T') - \HT(T) &= (n - 1)(r - 1)pq + \sum_{x \in R} f(z_x) \nonumber\\
+  &\quad + \frac{1}{2}\left(\sum_{k=1}^{p+q} f(\gamma_k) + \sum_{i=1}^p f(\alpha_i) + \sum_{j=1}^q f(\beta_j)\right).
+  \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Stepping along $A$ from $a_{m-1}$ to $a_m$ ($a_0 = v$) changes transmission by $n - 2(p - m + 1)$; summing from $m = 1$ to $i$ gives $\alpha_i$, and similarly for $\beta_j$ and $\gamma_k$. Each $x \in R$ gains distance $+p$ to all $q$ vertices of $B$ and $0$ to $R \cup A$, so $\pi_{T'}(x) = \pi_T(x) + pq$. Pairwise distances change only on $R \times B$ ($+rpq$) and $A \times B$, where $\sum_{i=1}^p \sum_{j=1}^q ((p - i + j) - (i + j)) = -pq$, giving $\Delta W = (r - 1)pq$. Shifting all transmissions in $T'$ by $-\pi_{T'}(v)$ and in $T$ by $-\pi_T(v)$ preserves all differences on $R \times R$, contributes $\sum_{x \in R} f(z_x)$ between $R$ and $V \setminus R$, and on $(V \setminus R)^2$ expanding $\frac{1}{2}(\sum_k f(\gamma_k) + \sum_i f(\alpha_i) + \sum_j f(\beta_j))$ cancels all mixed $|\gamma_k - \alpha_i|$ and $|\gamma_k - \beta_j|$ sums identically to leave $G(\pi_{T'}|_C) - G(\pi_T|_{A \cup B})$.
+\end{proof}
+
+\begin{proposition}\label{prop:n36}
+Let $T_{36}$ be the $36$-vertex tree having a centroid $c$ attached to two pendant paths of length $16$ and a neighbor $v$ carrying two leaves $a_1, b_1$ ($p = q = 1$, $r = 34$). Merging $a_1, b_1$ at $v$ yields $G(\pi_{T_{36}}) = 66{,}882 > 66{,}872 = G(\pi_{T'_{36}})$ ($\Delta G = -10 < 0$), while $\Delta W = +33$ gives $\Delta\HT = 35 \times 33 - 10 = +1{,}145 > 0$. Moreover, $n = 36$ is the smallest order for which a centroid pendant-path merge can decrease $G(\pi_T)$.
+\end{proposition}
+
+\begin{proof}
+Here $\pi_{T_{36}}(c) = 277$ is uniquely minimal (centroid subtree sizes $16, 16, 3 \le 18$) and $\pi_{T_{36}}(v) = 307$. Lemma~\ref{lem:merge-formula} gives $\alpha_1 = \beta_1 = 34$, $\gamma_1 = 32$, $\gamma_2 = 66$, so $f(z) = -30$ for $z \ge 66$ and $f(z) = +30$ for $z \le 32$. Along each length-$16$ arm at step $t \in \{1, \dots, 16\}$ from $c$, $z_{u_t} = t(t + 3) - 30$, giving $f(z_{u_t}) = +30$ ($1 \le t \le 6$), $+22$ ($t = 7$), $-14$ ($t = 8$), and $-30$ ($9 \le t \le 16$). Hence $\sum_{x \in R} f(z_x) = 30 + 30 + 2(180 + 22 - 14 - 240) = -44$, while $\frac{1}{2}(f(32) + f(66) + 2f(34)) = \frac{1}{2}(30 - 30 + 68) = +34$, so $\Delta G = -44 + 34 = -10$.
+\end{proof}
+
+To overcome this negative Gini drift globally, we establish an exact family of polynomial identities and a sharp universal lower bound on $f(z)$.
+
+\begin{lemma}\label{lem:poly}
+For all $p, q, r \in \N$ with $n = r + p + q$, and all integers $0 \le a \le p$, $0 \le b \le q$:
+\begin{equation}\label{eq:full-sum}
+\sum_{k=1}^{p+q} \gamma_k - \sum_{i=1}^p \alpha_i - \sum_{j=1}^q \beta_j = pq(r - p - q - 2),
+\end{equation}
+\begin{align}
+\MoveEqLeft \sum_{k=a+b+1}^{p+q} \gamma_k - \sum_{i=a+1}^p \alpha_i - \sum_{j=b+1}^q \beta_j \nonumber\\
+&= (p - a)(q - b)(r + a + b - 2) \nonumber\\
+&\quad + a(p - a)(p - a + 1) + b(q - b)(q - b + 1), \label{eq:tail}\\[3pt]
+\MoveEqLeft \sum_{i=1}^a \alpha_i + \sum_{j=1}^b \beta_j - \sum_{k=1}^{a+b} \gamma_k \nonumber\\
+&= ab(p + q + 2 - r) + a(a + 1)(q - b) + b(b + 1)(p - a). \label{eq:pref}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Using $\sum_{m=1}^M m(C + m - 1) = \frac{1}{6}M(M+1)(3C + 2M - 2)$, direct expansion in $\R[p,q,r,a,b]$ proves~\eqref{eq:full-sum} and~\eqref{eq:pref}, and subtracting~\eqref{eq:pref} from~\eqref{eq:full-sum} yields~\eqref{eq:tail}.
+\end{proof}
+
+\begin{lemma}\label{lem:univ}
+If $1 \le q \le p$, $r \ge p + 1$, and $n = r + p + q$, then $f(z) \ge -pq|r - p - q - 2|$ for every $z \in \R$. Moreover, when $r = p + 1$, setting $z^* := p^2 + pq$ gives $\alpha_p = \gamma_{p+q} = z^*$ and $f(z^*) = +pq(q + 1)$.
+\end{lemma}
+
+\begin{proof}
+Since $r \ge p + 1$ and $p \ge q \ge 1$, $(\alpha_i)_{i=1}^p$ and $(\beta_j)_{j=1}^q$ are strictly increasing; let $a = |\{i : \alpha_i \le z\}|$ and $b = |\{j : \beta_j \le z\}|$.
+If $r \ge p + q + 2$, rewrite $|w| = 2\max(0, -w) + w$ in~\eqref{eq:f-def}. By~\eqref{eq:full-sum}, the linear terms leave $-pq(r - p - q - 2) = -pq|r - p - q - 2|$, while bounding $\sum_{k=1}^{p+q} \max(0, \gamma_k - z) \ge \sum_{k=a+b+1}^{p+q} (\gamma_k - z)$ cancels $z$ and leaves twice~\eqref{eq:tail}, which is $\ge 0$.
+If $p + 1 \le r \le p + q + 1$, rewrite $|w| = 2\max(0, w) - w$; then~\eqref{eq:full-sum} gives $+pq(r - p - q - 2) = -pq|r - p - q - 2|$, while bounding $\sum_{k=1}^{p+q} \max(0, z - \gamma_k) \ge \sum_{k=1}^{a+b} (z - \gamma_k)$ leaves twice~\eqref{eq:pref}, again $\ge 0$.
+
+At $r = p + 1$ ($n = 2p + q + 1$), $\alpha_p = p(q + p) = z^*$, $\gamma_{p+q} = (p + q)p = z^*$, and $\alpha_i, \beta_j, \gamma_k \le z^*$ for all indices, so all arguments $z^* - (\cdot)$ are non-negative and~\eqref{eq:full-sum} gives $f(z^*) = -pq(p + 1 - p - q - 2) = pq(q + 1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:pos}
+Suppose $1 \le q \le p$, $r = |R| \ge p + 1$, $n = r + p + q$, and in the boundary case $r = p + 1$ with $q \in \{p, p - 1\}$ there exists $x_0 \in R$ with $z_{x_0} = p^2 + pq$. Then $\HT(T') - \HT(T) > 0$ in~\eqref{eq:delta-ht}.
+\end{lemma}
+
+\begin{proof}
+Let $B = pq|r - p - q - 2|$. If $r = p + 1$ and $q \in \{p, p - 1\}$, then $B = pq(q + 1)$; by Lemma~\ref{lem:univ}, $x_0 \in R$ (weight $1$), $\gamma_{p+q} = z^*$ (weight $1/2$), and $\alpha_p = z^*$ (weight $1/2$) contribute $+2B$, while the remaining weight $n - 2$ contributes $\ge -(n - 2)B$, yielding
+\[
+\Delta\HT \ge \bigl[(n - 1)p - (n - 4)(q + 1)\bigr]pq
+= \begin{cases} 3p^2 > 0, & q = p, \\ 3p^2(p - 1) > 0, & q = p - 1. \end{cases}
+\]
+Otherwise ($r \ge p + 2$ or $q \le p - 2$), bounding all $n$ weighted terms by $-B$ gives $\Delta\HT \ge [(n - 1)(r - 1) - n|r - p - q - 2|]pq$. For $r \ge p + q + 2$, the bracket equals $r(p + q) + (p + q)(p + q + 1) + 1 > 0$; for $p + 1 \le r \le p + q + 1$, exclusion of $(r = p + 1, q \ge p - 1)$ forces $2r \ge p + q + 4$, so the bracket equals $n(2r - p - q - 3) - (r - 1) \ge n - r + 1 = p + q + 1 > 0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:path} and Path Closed Forms}\label{sec:path}
+
+For $uw \in E(T)$, let $B_T(u,w) = \{y \in V : d_T(u,y) = 1 + d_T(w,y)\}$, so $\pi_T(w) - \pi_T(u) = n - 2|B_T(u,w)|$. Choosing a centroid $c \in V$ minimizing $\pi_T(c)$ ensures $2|B_T(c,w)| \le n$ for every $w \in N_T(c)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+A tree $T$ on $n \ge 1$ vertices satisfies $E(T) = 0$ ($\deg_T(u) \le 2$ everywhere) if and only if $T \cong P_n$, as a longest path from a leaf must visit all $n$ vertices. Suppose $E(T) \ge 1$, so $T$ has a vertex of degree $\ge 3$.
+\begin{itemize}[leftmargin=1.6em]
+  \item \emph{Case 1: Some $w \ne c$ has $\deg_T(w) \ge 3$.} Pick $v \ne c$ with $\deg_T(v) \ge 3$ maximizing $d_T(c,v)$, let $w_0 \in N_T(v)$ be the step toward $c$ (Lemma~\ref{lem:step}), and pick two distinct neighbors $ch_1, ch_2 \in N_T(v) \setminus \{w_0\}$. Every vertex in $B_T(v, ch_1) \cup B_T(v, ch_2)$ lies strictly farther from $c$ than $v$ inside a single centroid branch $B_T(c, ch_0)$, hence has degree $\le 2$. Thus $B_T(v, ch_1), B_T(v, ch_2)$ form pendant arms of sizes $p \ge q \ge 1$ at $v$ with $2(p + q + 1) \le 2|B_T(c, ch_0)| \le n = r + p + q$, forcing $r \ge p + q + 2$. Merging them via Lemma~\ref{lem:pos} gives $\HT(T') > \HT(T)$ and $E(T') = E(T) - 1$.
+  \item \emph{Case 2: Every $w \ne c$ has $\deg_T(w) \le 2$.} Then $T$ is a spider at $c$ with $\deg_T(c) \ge 3$. Merging two shortest arms $q \le p$ at $c$ leaves at least one arm $B_T(c, ch_3)$ of size $\ge p$ in $R$, so $r \ge p + 1$; if $r = p + 1$, $B_T(c, ch_3)$ has size $p$ and its leaf $x_0 \in R$ satisfies $z_{x_0} = \alpha_p = p^2 + pq$. Lemma~\ref{lem:pos} again yields $\HT(T') > \HT(T)$ and $E(T') = E(T) - 1$.
+\end{itemize}
+Induction on $E(T)$ proves $\HT(T) \le \HT(P_n)$, with equality iff $E(T) = 0 \iff T \cong P_n$.
+
+Finally, on $V(P_n) = \{0, \dots, n - 1\}$, $\pi_{P_n}(k) = k^2 - (n - 1)k + \frac{1}{2}n(n - 1)$ and $W(P_n) = \frac{1}{6}n(n^2 - 1)$. On $P_{n+2}$, each interior vertex $j + 1$ ($0 \le j < n$) satisfies $\pi_{P_{n+2}}(j + 1) = \pi_{P_n}(j) + (n + 1)$, while $\pi_{P_{n+2}}(0) = \pi_{P_{n+2}}(n + 1) = \frac{1}{2}(n + 1)(n + 2) = \pi_{P_{n+2}}(j + 1) + (j + 1)(n - j)$. Peeling both endpoints gives $G(\pi_{P_{n+2}}) - G(\pi_{P_n}) = 2\sum_{j=0}^{n-1}(j + 1)(n - j) = \frac{1}{3}n(n + 1)(n + 2)$, from which two-step induction yields~\eqref{eq:G-path} and~\eqref{eq:HT-path}.
+\end{proof}
+
+\section{Chemical Application: Isomer Discrimination in Alkanes}\label{sec:chem}
+
+In chemical graph theory, constitutional isomers of alkanes $\mathrm{C}_n\mathrm{H}_{2n+2}$ correspond bijectively to $n$-vertex chemical trees ($\max_{v \in V} \deg_T(v) \le 4$)~\cite{GutmanPolansky1986, Wiener1947}. Theorem~\ref{thm:decomp} endows $\HT(T) = (n - 1)W(T) + G(\pi_T)$ with a transparent two-term physicochemical interpretation: $(n - 1)W(T)$ measures overall molecular compactness/elongation, while $G(\pi_T)$ quantifies heterogeneity between peripheral methyl carbons and central skeletal carbons.
+
+By Theorem~\ref{thm:path}, the unbranched normal alkane ($n$-alkane, $P_n$) \emph{uniquely maximizes} $\HT(T)$ across all alkane isomers for every carbon number $n \ge 1$. For $2 \le n \le 5$, the star $S_n$ satisfies $\Delta(S_n) = n - 1 \le 4$, so Theorem~\ref{thm:star} proves that maximally branched alkanes---isobutane ($S_4$, $\HT = 33$ vs.\ $n$-butane $38$) and neopentane ($S_5$, $\HT = 76$ vs.\ isopentane $88$ and $n$-pentane $102$)---uniquely minimize $\HT(T)$. For $n \ge 6$, carbon tetravalency ($\Delta(T) \le 4$) excludes $S_n$; among hexanes, $2,2$-dimethylbutane minimizes $\HT$ at $176$ (above $\HT(S_6) = 145$).
+
+\begin{table}[H]
+\centering
+\caption{Exact values of $W(T)$, $G(\pi_T)$, and $\HT(T) = 7W(T) + G(\pi_T)$ across all $18$ constitutional isomers of octane ($\mathrm{C_8H_{18}}$), ordered by decreasing $\HT(T)$.}
+\label{tab:octanes}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Octane isomer ($\mathrm{C_8H_{18}}$) & $W(T)$ & $G(\pi_T)$ & $\HT(T)$ \\
+\midrule
+$n$-octane ($P_8$)              & 84 & 160 & 748 \\
+2-methylheptane                 & 79 & 146 & 699 \\
+3-methylheptane                 & 76 & 148 & 680 \\
+4-methylheptane                 & 75 & 146 & 671 \\
+3-ethylhexane                   & 72 & 144 & 648 \\
+2,5-dimethylhexane              & 74 & 120 & 638 \\
+2,4-dimethylhexane              & 71 & 130 & 627 \\
+2,2-dimethylhexane              & 71 & 126 & 623 \\
+2,3-dimethylhexane              & 70 & 132 & 622 \\
+3,4-dimethylhexane              & 68 & 128 & 604 \\
+3,3-dimethylhexane              & 67 & 130 & 599 \\
+3-ethyl-2-methylpentane         & 67 & 126 & 595 \\
+2,2,4-trimethylpentane          & 66 & 108 & 570 \\
+3-ethyl-3-methylpentane         & 64 & 120 & 568 \\
+2,3,4-trimethylpentane          & 65 & 106 & 561 \\
+2,2,3-trimethylpentane          & 63 & 106 & 547 \\
+2,3,3-trimethylpentane          & 62 & 112 & 546 \\
+2,2,3,3-tetramethylbutane       & 58 &  72 & 478 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+A classic limitation of the Wiener index $W(T)$ as a molecular descriptor is its high isomer degeneracy on branched alkanes. Table~\ref{tab:octanes} displays the complete spectrum of $W(T)$, $G(\pi_T)$, and $\HT(T)$ across all $18$ constitutional isomers of octane ($\mathrm{C_8H_{18}}$). Remarkably, whereas $W(T)$ attains only $16$ distinct values (colliding on $\{2,4\text{-},\, 2,2\text{-dimethylhexane}\}$ at $W = 71$ and on $\{3,3\text{-dimethylhexane},\, 3\text{-ethyl-2-methylpentane}\}$ at $W = 67$) and $G(\pi_T)$ attains only $13$ distinct values, the Transmission Gini term splits every Wiener degeneracy so that \textbf{$\HT(T)$ achieves $18/18$ complete isomer discrimination} across all octanes (and indeed $23/23$ across all $8$-vertex trees). Notice also the inversion between $3$-ethylhexane ($W = 72, G = 144, \HT = 648$) and $2,5$-dimethylhexane ($W = 74, G = 120, \HT = 638$), reflecting how symmetric terminal methyl branching compresses transmission dispersion $G(\pi_T)$.
+
+\begin{table}[H]
+\centering
+\caption{Number of distinct values attained by $W(T)$, $G(\pi_T)$, and $\HT(T)$ across all alkane constitutional isomers ($\Delta(T) \le 4$) and all $n$-vertex trees for $4 \le n \le 10$.}
+\label{tab:degeneracy}
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{crrrr|rrrr}
+\toprule
+& \multicolumn{4}{c|}{Alkane isomers ($\Delta \le 4$)} & \multicolumn{4}{c}{All $n$-vertex trees} \\
+$n$ & Total & $W$ & $G(\pi)$ & $\HT$ & Total & $W$ & $G(\pi)$ & $\HT$ \\
+\midrule
+4  &  2 &  2 &  2 &  \textbf{2} &   2 &  2 &  2 &  \textbf{2} \\
+5  &  3 &  3 &  3 &  \textbf{3} &   3 &  3 &  3 &  \textbf{3} \\
+6  &  5 &  5 &  4 &  \textbf{5} &   6 &  6 &  5 &  \textbf{6} \\
+7  &  9 &  7 &  8 &  \textbf{9} &  11 &  9 &  9 & \textbf{11} \\
+8  & 18 & 16 & 13 & \textbf{18} &  23 & 20 & 17 & \textbf{23} \\
+9  & 35 & 16 & 23 & \textbf{30} &  47 & 21 & 33 & \textbf{41} \\
+10 & 75 & 40 & 36 & \textbf{68} & 106 & 53 & 46 & \textbf{93} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:degeneracy} extends this comparison to all alkane series $\mathrm{C_4H_{10}}$--$\mathrm{C_{10}H_{22}}$ and general trees up to $n = 10$: $\HT(T)$ exhibits zero degeneracy on all alkanes and trees with $n \le 8$, increases distinct isomer values in nonanes ($\mathrm{C_9H_{20}}$) from $16/35$ ($45.7\%$ for $W$) to $30/35$ ($85.7\%$), and in decanes ($\mathrm{C_{10}H_{22}}$) from $40/75$ ($53.3\%$ for $W$) to $68/75$ ($90.7\%$).
+
+\section{Machine-Checked Verification in Lean~4}\label{sec:lean}
+
+{\sloppy
+Every mathematical definition, lemma, theorem, and closed-form corollary in Sections~1--5 has been formally verified from first principles in the Lean~4 interactive theorem prover (\texttt{leanprover/lean4:v4.34.0-rc2}) using Mathlib~\cite{Mathlib2020, MouraUllrich2021}. The standalone repository comprises $4{,}587$ lines across six modules: \texttt{Basic.lean} ($515$ lines, Theorem~\ref{thm:decomp}), \texttt{StarMin.lean} ($628$ lines, Theorem~\ref{thm:star}), \texttt{MergeAlgebra.lean} ($753$ lines, Lemmas~\ref{lem:poly}--\ref{lem:pos}), \texttt{PendantMerge.lean} ($1{,}259$ lines, surgical tree transformation and Lemma~\ref{lem:merge-formula}), \texttt{PathMax.lean} ($1{,}047$ lines, centroid extraction and Theorem~\ref{thm:path}), and \texttt{PathClosedForm.lean} ($348$ lines, Corollary), audited by \texttt{AxiomAudit.lean} ($37$ lines). Kernel inspection via \texttt{\#print axioms} confirms that all theorems depend solely on Lean~4's three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry} placeholders and zero custom axioms. The complete Lean~4 source archive is openly available as supplementary material.
+}
+
+\acknowledgment{In accordance with transparency guidelines on artificial intelligence in mathematical research, the author discloses that \emph{Antigravity} (Google DeepMind) assisted in symbolic experimentation, proof structuring, manuscript preparation, and interactive formalization in Lean~4 + Mathlib. All mathematical claims and proofs were verified by the Lean~4 kernel and reviewed by the author, who bears full responsibility for the content of this paper.}
+
+\singlespacing
+\begin{thebibliography}{00}
+
+\bibitem{BrightwellWinkler1990} G. Brightwell, P. Winkler,
+	Maximum hitting time for random walks on graphs,
+	\textit{Random Struct. Algorithms\/} \textbf{1} (1990) 263--276.
+
+\bibitem{BuckleyHarary1990} F. Buckley, F. Harary,
+	\textit{Distance in Graphs\/},
+	Addison--Wesley, Redwood City, 1990.
+
+\bibitem{Chandra1989} A. K. Chandra, P. Raghavan, W. L. Ruzzo, R. Smolensky, P. Tiwari,
+	The electrical resistance of a graph captures its commute and cover times, in:
+	\textit{Proceedings of the Twenty-First Annual ACM Symposium on Theory of Computing\/},
+	ACM, New York, 1989, pp. 574--586.
+
+\bibitem{ChenZhang2004} H. Chen, F. Zhang,
+	The expected hitting times for graphs with cutpoints,
+	\textit{Stat. Probab. Lett.\/} \textbf{66} (2004) 9--17.
+
+\bibitem{MouraUllrich2021} L. de Moura, S. Ullrich,
+	The Lean~4 theorem prover and programming language, in:
+	A. Platzer, G. Sutcliffe (Eds.), \textit{Automated Deduction -- CADE 28\/},
+	Springer, Cham, 2021, pp. 625--635.
+
+\bibitem{DoyleSnell1984} P. G. Doyle, J. L. Snell,
+	\textit{Random Walks and Electrical Networks\/},
+	Mathematical Association of America, Washington, 1984.
+
+\bibitem{GutmanPolansky1986} I. Gutman, O. E. Polansky,
+	\textit{Mathematical Concepts in Organic Chemistry\/},
+	Springer, Berlin, 1986.
+
+\bibitem{HeMaoFurtulaZhang2026} M. He, Y. Mao, B. Furtula, X. Zhang,
+	Hitting time index of trees,
+	\textit{J. Math. Chem.\/} \textbf{64} (2026) \#7.
+
+\bibitem{Mathlib2020} The mathlib Community,
+	The Lean mathematical library, in:
+	\textit{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs\/},
+	ACM, New York, 2020, pp. 367--381.
+
+\bibitem{OrlicPalaciosPetojevic2026} S. Orli\'c, J. L. Palacios, A. Petojevi\'c,
+	Hitting time index for broom graphs,
+	\textit{AppliedMath\/} \textbf{6} (2026) \#93.
+
+\bibitem{Palacios2001} J. L. Palacios,
+	Resistance distance and random walks on graphs,
+	\textit{Int. J. Quantum Chem.\/} \textbf{81} (2001) 29--33.
+
+\bibitem{Palacios2025} J. L. Palacios,
+	A new probabilistic molecular index,
+	\textit{MATCH Commun. Math. Comput. Chem.\/} \textbf{93} (2025) 499--507.
+
+\bibitem{PalaciosPetojevic2026} J. L. Palacios, A. Petojevi\'c,
+	An edge operation that increases the hitting time index,
+	\textit{Mathematics\/} \textbf{14} (2026) \#2525.
+
+\bibitem{PalaciosTamuraWibergPetojevic2026} J. L. Palacios, S. Tamura, J. Wiberg, A. Petojevi\'c,
+	The hitting time index: bounds, a sharp threshold, the proof of a conjecture and the disproof of another conjecture,
+	\textit{arXiv:2611.34295\/} (2026).
+
+\bibitem{Tetali1991} P. Tetali,
+	Random walks and the effective resistance of networks,
+	\textit{J. Theoret. Probab.\/} \textbf{4} (1991) 101--109.
+
+\bibitem{Wiener1947} H. Wiener,
+	Structural determination of paraffin boiling points,
+	\textit{J. Amer. Chem. Soc.\/} \textbf{69} (1947) 17--20.
+
+\end{thebibliography}
+
+\end{document}
