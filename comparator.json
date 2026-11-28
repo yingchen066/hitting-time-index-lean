@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HittingTimeChallenge.existsUnique_isMarkovHittingTime_of_isTree",
+    "HittingTimeChallenge.hittingTimeIndex_eq_wiener_add_transmissionGini",
+    "HittingTimeChallenge.tree_hittingTimeIndex_extremality",
+    "HittingTimeChallenge.hittingTimeIndex_pathGraph_even",
+    "HittingTimeChallenge.hittingTimeIndex_pathGraph_odd"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

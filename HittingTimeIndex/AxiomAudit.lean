@@ -3,13 +3,14 @@ Copyright (c) 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ying Chen
 -/
-import HittingTimeIndex.Basic
-import HittingTimeIndex.StarMin
-import HittingTimeIndex.MergeAlgebra
-import HittingTimeIndex.PendantMerge
-import HittingTimeIndex.PathMax
-import HittingTimeIndex.PathClosedForm
+module
 
+public import HittingTimeIndex.Basic
+public import HittingTimeIndex.StarMin
+public import HittingTimeIndex.MergeAlgebra
+public import HittingTimeIndex.PendantMerge
+public import HittingTimeIndex.PathMax
+public import HittingTimeIndex.PathClosedForm
 /-!
 # Axiom Audit for the Hitting Time Index Formalization
 
@@ -18,6 +19,9 @@ exclusively on Lean 4's three standard foundational axioms
 `{propext, Classical.choice, Quot.sound}` — with zero `sorryAx`, zero custom axioms, and zero
 `Lean.ofReduceBool` / `Lean.trustCompiler`.
 -/
+
+
+@[expose] public section
 
 #print axioms HittingTimeIndex.IsMarkovHittingTime.unique
 #print axioms HittingTimeIndex.existsUnique_isMarkovHittingTime_of_isTree

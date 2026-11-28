@@ -3,10 +3,11 @@ Copyright (c) 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ying Chen
 -/
-import HittingTimeIndex.StarMin
-import HittingTimeIndex.PendantMerge
-import Mathlib.Combinatorics.SimpleGraph.Hasse
+module
 
+public import HittingTimeIndex.StarMin
+public import HittingTimeIndex.PendantMerge
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
 /-!
 # Resolution of the Path-Maximizer Conjecture for the Hitting Time Index of Trees
 
@@ -18,6 +19,9 @@ We also establish the exact closed-form formulas for `W(P_n)`, `G(π_{P_n})`, an
 formalize the explicit `n = 36` counterexample showing that the Transmission Gini term `G(π_T)` is
 not monotone under centroid pendant-path merging (`ΔG = -10 < 0` while `ΔHT = +1145 > 0`).
 -/
+
+
+@[expose] public section
 
 open scoped BigOperators
 open SimpleGraph

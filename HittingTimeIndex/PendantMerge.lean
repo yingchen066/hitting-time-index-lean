@@ -3,10 +3,11 @@ Copyright (c) 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ying Chen
 -/
-import HittingTimeIndex.Basic
-import HittingTimeIndex.MergeAlgebra
-import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+module
 
+public import HittingTimeIndex.Basic
+public import HittingTimeIndex.MergeAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 /-!
 # Graph-Theoretic Pendant-Path Merging on Trees
 
@@ -19,6 +20,9 @@ edge `s(armA (p - 1), armB 0)` produces a tree `T'` on the same vertex type `V` 
 2. `branchExcess T' + 1 = branchExcess T`, where `branchExcess G = ∑ u, (G.degree u - 2)`;
 3. `hittingTimeIndex T' - hittingTimeIndex T = totalMergeDeltaHT R z n p q r`.
 -/
+
+
+@[expose] public section
 
 open scoped BigOperators
 open SimpleGraph

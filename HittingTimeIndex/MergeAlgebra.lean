@@ -3,14 +3,15 @@ Copyright (c) 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ying Chen
 -/
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
 
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
 /-!
 # Algebraic Coupling Identities for Pendant-Path Merging
 
@@ -19,6 +20,9 @@ governing the change in `HT(T) = (n - 1) * W(T) + G(π_T)` when two pendant path
 `p ≥ q ≥ 1` at a vertex `v` (with complement `R` of size `r = n - p - q ≥ p + 1`) are merged into
 a single pendant path of length `p + q`.
 -/
+
+
+@[expose] public section
 
 open scoped BigOperators
 

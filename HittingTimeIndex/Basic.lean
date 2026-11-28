@@ -3,13 +3,14 @@ Copyright (c) 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ying Chen
 -/
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 /-!
 # Random-Walk Hitting Time Index and Exact Wiener–Transmission Gini Decomposition
 
@@ -29,6 +30,9 @@ identically as
 where `W(T)` is the Wiener index and `G(π_T) = ∑_{u < v} |π_T(u) - π_T(v)|` is the unnormalized
 Gini mean difference of vertex transmissions.
 -/
+
+
+@[expose] public section
 
 open scoped BigOperators
 open SimpleGraph

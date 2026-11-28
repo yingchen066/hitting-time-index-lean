@@ -1,7 +1,7 @@
 # Exact Wiener–Transmission Decomposition and Complete Tree Extremality for the Random-Walk Hitting Time Index (Lean 4 Formalization)
 
 **Author:** Ying Chen (Independent Researcher, Wuhan, Hubei, China; `yingchen066@gmail.com`; ORCID `0009-0006-1483-7524`)  
-**Toolchain:** `leanprover/lean4:v4.34.0-rc2` + Mathlib4  
+**Toolchain:** `leanprover/lean4:v4.36.0` + Mathlib4  
 **Axiom Audit:** `0 sorry`, `0` custom axioms, `0 native_decide` (`{propext, Classical.choice, Quot.sound}` only)  
 **Repository:** https://github.com/yingchen066/hitting-time-index-lean  
 **Zenodo Archive DOI:** [10.5281/zenodo.24574394](https://doi.org/10.5281/zenodo.24574394)
@@ -41,3 +41,8 @@ Every theorem prints:
 ```text
 'HittingTimeIndex.tree_hittingTimeIndex_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+
+## Palomar Formalization Registry
+
+Packaged with `Challenge.lean`, `Solution.lean`, `comparator.json`, and `formalization.yaml` for verification at <https://submit.palomar-registry.org/>.
