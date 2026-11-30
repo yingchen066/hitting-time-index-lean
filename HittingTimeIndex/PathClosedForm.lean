@@ -3,9 +3,10 @@ Copyright (c) 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ying Chen
 -/
-import HittingTimeIndex.PathMax
-import Mathlib.Algebra.BigOperators.Fin
+module
 
+public import HittingTimeIndex.PathMax
+public import Mathlib.Algebra.BigOperators.Fin
 /-!
 # Exact Quartic Closed Forms on Path Graphs via Endpoint Peeling
 
@@ -21,6 +22,9 @@ Gini index `G(π_{P_n})`, and Palacios's hitting time index `HT(P_n)` on `P_n = 
   `HT(P_n) = n(5n^3 - 4n^2 - 8n + 4) / 24` (`n` even) and
   `(n^2 - 1)(5n^2 - 4n - 3) / 24` (`n` odd).
 -/
+
+
+@[expose] public section
 
 open scoped BigOperators
 open SimpleGraph

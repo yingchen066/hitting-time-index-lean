@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Complete Tree Extremality and Wiener-Transmission Decomposition for the Random-Walk Hitting Time Index"
+  description: >-
+    Complete Lean 4 + Mathlib formalization resolving both open tree-extremality
+    conjectures for Palacios's random-walk hitting time index
+    HT(G) = sum_{{u,v}} max(E_u T_v, E_v T_u). Starting from first-step Markov
+    harmonic equations without external probability axioms, we prove existence
+    and uniqueness of expected hitting times on every finite tree T, establish
+    the exact decomposition HT(T) = (|V| - 1) W(T) + G(pi_T) into the Wiener
+    index and the Gini mean difference of vertex transmissions, and prove that
+    for every n-vertex tree T, HT(S_n) <= HT(T) <= HT(P_n) with equality on the
+    left iff T is isomorphic to the star graph S_n and equality on the right iff
+    T is isomorphic to the path graph P_n, together with exact quartic closed
+    forms for HT(P_{2m}) and HT(P_{2m+1}).
+  authors:
+    - name: "Ying Chen"
+      orcid: "0009-0006-1483-7524"
+      github: "yingchen066"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Ying Chen"
+      orcid: "0009-0006-1483-7524"
+      github: "yingchen066"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C81", "05C05", "05C12", "05C35", "60J10"]
+
+sources:
+  - title: "Exact Wiener-Transmission Decomposition and Complete Tree Extremality for the Random-Walk Hitting Time Index"
+    authors:
+      - "Ying Chen"
+    id: "https://doi.org/10.5281/zenodo.24574394"
+    type: "original-proof"
+    location: "Zenodo preprint doi:10.5281/zenodo.24574394 (November 2026)"
+    relationship: "other"
+    note: >-
+      First proof and Lean 4 formalization resolving both the star-minimizer and
+      path-maximizer conjectures for the hitting time index of n-vertex trees,
+      overcoming the n = 36 non-monotonicity of the transmission Gini term via
+      a universal piecewise-linear merge discrepancy lower bound and centroid
+      three-arm spider compensation.
+  - title: "The hitting time index of a graph"
+    authors:
+      - "José Luis Palacios"
+    id: "https://match.pmf.kg.ac.rs/electronic_versions/Match93/n2/match93n2_499-507.pdf"
+    type: "paper"
+    location: "MATCH Communications in Mathematical and in Computer Chemistry 93 (2025), 499-507"
+    relationship: "background"
+    note: "Introduces the hitting time index HT(G) and initiates its extremal graph theory."
+  - title: "Hitting time index of trees"
+    authors:
+      - "Weihua He"
+      - "Yaping Mao"
+      - "Boris Furtula"
+      - "Zhao Zhang"
+    id: "https://doi.org/10.1007/s10910-025-01850-w"
+    type: "paper"
+    location: "Journal of Mathematical Chemistry 64 (2026), Article 7"
+    relationship: "background"
+    note: "Studies HT(T) on trees (double stars and brooms) and poses tree-extremality questions."
+  - title: "Note on the hitting time index"
+    authors:
+      - "José Luis Palacios"
+      - "Hirotaka Tamura"
+      - "Anton Wiberg"
+      - "Aleksandar Petojević"
+    id: "https://arxiv.org/abs/2611.34295"
+    type: "paper"
+    location: "arXiv:2611.34295v1 (November 25, 2026), Section 3"
+    relationship: "background"
+    note: "Notes that while lollipop graphs exceed P_n among general graphs, path maximization over trees remains open."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete formalization without sorry, native_decide, or custom axioms of:
+    (1) existence and uniqueness of first-step Markov hitting times on trees;
+    (2) exact Wiener-transmission Gini decomposition HT(T) = (n - 1) W(T) + G(pi_T);
+    (3) exact star minimization HT(S_n) <= HT(T) with equality iff T is isomorphic to S_n;
+    (4) exact path maximization HT(T) <= HT(P_n) with equality iff T is isomorphic to P_n;
+    (5) exact quartic closed-form polynomials for HT(P_{2m}) and HT(P_{2m+1}).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-carbon-high"]
+      framework: "Antigravity v2.35.2 + Lean 4.36.0 + Mathlib"
+      tool_setup: >-
+        AI-assisted proof engineering and Lean 4 formalization under author
+        direction, verified against Lean's kernel, Comparator, and NanoDa.
+      cost:
+        wall_time: "multi-session formalization and port to Lean v4.36.0"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon macOS local workstation"
+      prompting_notes: "Iterative mathematical decomposition and formal tactic refinement."
+  spend_usd: "subscription-based"
+  notes: >-
+    All theorem statements, definitions, and proof modules were reviewed by the
+    author and checked by Lean 4's kernel and Comparator without sorry or
+    Lean.ofReduceBool.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Ying Chen"
+  notes: >-
+    Statement fidelity audited directly against Challenge.lean using standard
+    Mathlib SimpleGraph.IsTree, SimpleGraph.starGraph, SimpleGraph.pathGraph,
+    SimpleGraph.dist, and graph isomorphism (≃g), plus mechanical axiom audit.
+
+alignment:
+  namespace: "HittingTimeChallenge"
+  statements:
+    - source: "Proposition 2.2 (Markov hitting-time existence and uniqueness on trees)"
+      lean: "HittingTimeChallenge.existsUnique_isMarkovHittingTime_of_isTree"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match to the first-step Markov harmonic system on finite trees."
+    - source: "Theorem 1.1 (Wiener-transmission Gini decomposition)"
+      lean: "HittingTimeChallenge.hittingTimeIndex_eq_wiener_add_transmissionGini"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact identity HT(T) = (|V| - 1) W(T) + G(pi_T) for all finite trees."
+    - source: "Theorems 1.2 & 1.3 (Star-minimizer and Path-maximizer conjectures with iff equality)"
+      lean: "HittingTimeChallenge.tree_hittingTimeIndex_extremality"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact resolution of both extremal bounds and isomorphism equality characterizations."
+    - source: "Corollary 1.4 (Exact quartic closed form for even path graphs P_{2m})"
+      lean: "HittingTimeChallenge.hittingTimeIndex_pathGraph_even"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact quartic closed-form identity for HT(P_{2m})."
+    - source: "Corollary 1.4 (Exact quartic closed form for odd path graphs P_{2m+1})"
+      lean: "HittingTimeChallenge.hittingTimeIndex_pathGraph_odd"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact quartic closed-form identity for HT(P_{2m+1})."
+
+acknowledgements: "Built atop Mathlib4 by the mathlib Community."

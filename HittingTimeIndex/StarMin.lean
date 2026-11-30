@@ -3,9 +3,10 @@ Copyright (c) 2026 Ying Chen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ying Chen
 -/
-import HittingTimeIndex.Basic
-import Mathlib.Combinatorics.SimpleGraph.Star
+module
 
+public import HittingTimeIndex.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Star
 /-!
 # Resolution of the Star-Minimizer Conjecture for the Hitting Time Index of Trees
 
@@ -20,6 +21,9 @@ and every non-star tree `T` (which necessarily has `n ≥ 4`) satisfies the stri
 
 `HT(T) ≥ HT(S_n) + (n - 3) > HT(S_n)`.
 -/
+
+
+@[expose] public section
 
 open scoped BigOperators
 open SimpleGraph
