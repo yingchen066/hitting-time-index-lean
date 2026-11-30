@@ -41,7 +41,7 @@
 \subjclass[2020]{Primary 05C81, 05C05, 05C09; Secondary 60J10, 92E10, 68V20}
 \keywords{Random walk on graphs, expected hitting time, hitting time index, Wiener index, vertex transmission, Gini mean difference, extremal trees, Lean~4 formalization}
 
-\date{November 27, 2026}
+\date{November 30, 2026}
 
 \begin{document}
 
@@ -50,13 +50,13 @@ Let $G = (V, E)$ be a finite simple connected graph and let $\E_u T_v$ denote th
 \[
 \HT(G) = \sum_{\{u,v\} \subset V} \max\bigl(\E_u T_v,\, \E_v T_u\bigr)
 \]
-as a probabilistic molecular descriptor, prompting a series of investigations in 2026 on tree bounds, special graph families, and partial graph operations while leaving open the complete characterization of both extremal trees among all $n$-vertex trees: minimization by the star $S_n$ and maximization by the path $P_n$.
+as a probabilistic molecular descriptor. Recently, Tamura, Palacios, and Petojevi\'c (\nolinkurl{arXiv:2610.05663}) decomposed $\HT(G)$ into a Kirchhoff-index term plus an asymmetry term, proved that the star $S_n$ uniquely minimizes $\HT(T)$ among $n$-vertex trees, and obtained closed-form expressions for paths, while maximization of $\HT(T)$ by the path $P_n$ across all $n$-vertex trees remained open.
 
-In this paper, we resolve both open tree extremality conjectures unconditionally for all $n \ge 1$, together with exact characterizations of all equality cases. First, directly from the first-step Markov harmonic equations, we establish the exact \emph{Wiener--Transmission Gini Decomposition}
+In this paper, we resolve the open Path-Maximizer Conjecture on trees unconditionally for all $n \ge 1$ (with exact characterization of equality), within a self-contained framework in which every definition, lemma, and theorem is formally verified in Lean~4 with Mathlib. Starting directly from the first-step Markov harmonic equations, we formulate the tree \emph{Wiener--Transmission Gini Decomposition}
 \[
 \HT(T) = (n - 1) W(T) + G(\pi_T), \qquad G(\pi_T) := \sum_{\{u,v\} \subset V(T)} |\pi_T(u) - \pi_T(v)|,
 \]
-where $W(T)$ is the Wiener index and $\pi_T(u) = \sum_{x \in V(T)} d_T(u,x)$ is vertex transmission, as well as its resistance-centrality generalization to arbitrary connected graphs. Second, we prove that $\HT(T) \ge (n - 1)(n^2 - n - 1) = \HT(S_n)$ for all $n \ge 2$, with equality if and only if $T \cong S_n$, and establish the sharp gap $\HT(T) \ge \HT(S_n) + (n - 3)$ for all non-star trees on $n \ge 4$ vertices. Third, we uncover an obstruction explaining why term-by-term monotonicity fails for path maximality: the transmission Gini term $G(\pi_T)$ is \emph{not} monotone under centroid pendant-path merging, decreasing strictly ($\Delta G = -10 < 0$) already on an explicit $36$-vertex tree. Overcoming this obstruction via centroid branch extraction, a universal piecewise-linear lower bound $f(z) \ge -pq|r - p - q - 2|$, and a three-point boundary evaluation on balanced spiders, we prove $\Delta \HT > 0$ unconditionally across all centroid pendant-path merges, yielding $\HT(T) \le \HT(P_n)$ with equality if and only if $T \cong P_n$, together with exact quartic closed forms for $G(\pi_{P_n})$ and $\HT(P_n)$. Every definition, lemma, and theorem has been machine-checked from first principles in Lean~4 with Mathlib with zero \texttt{sorry} placeholders and zero custom axioms.
+where $W(T)$ is the Wiener index and $\pi_T(u) = \sum_{x \in V(T)} d_T(u,x)$ is vertex transmission, and establish the sharp quantitative gap $\HT(T) \ge \HT(S_n) + (n - 3)$ for all non-star trees on $n \ge 4$ vertices. Turning to path maximality, we uncover an obstruction explaining why term-by-term monotonicity fails: the transmission Gini term $G(\pi_T)$ is \emph{not} monotone under centroid pendant-path merging, decreasing strictly ($\Delta G = -10 < 0$) already on an explicit $36$-vertex tree. Overcoming this obstruction via centroid branch extraction, a universal piecewise-linear lower bound $f(z) \ge -pq|r - p - q - 2|$, and a three-point boundary evaluation on balanced spiders, we prove $\Delta \HT > 0$ unconditionally across all centroid pendant-path merges, yielding $\HT(T) \le \HT(P_n)$ with equality if and only if $T \cong P_n$, together with an endpoint-peeling derivation of the quartic closed forms on $P_n$. Every result has been machine-checked in Lean~4 with zero \texttt{sorry} placeholders and zero custom axioms, and permanently archived on the Palomar Registry (\nolinkurl{PALOMAR-2026-11-29-000007}).
 \end{abstract}
 
 \maketitle
@@ -70,15 +70,16 @@ Let $G = (V, E)$ be a finite simple connected undirected graph on $n = |V| \ge 1
 \end{equation}
 and established the two-sided electrical sandwich $|E| R(G) \le \HT(G) \le 2 |E| R(G)$ in terms of the Kirchhoff index $R(G) = \sum_{\{u,v\}} R_{uv}$.
 
-Over the past year, the extremal and structural theory of $\HT(G)$---especially on trees, which model acyclic molecular graphs (alkanes) in mathematical chemistry---has attracted rapid attention across four follow-up works:
+Over the past year, the extremal and structural theory of $\HT(G)$---especially on trees, which model acyclic molecular graphs (alkanes) in mathematical chemistry---has attracted rapid attention across five follow-up works:
 \begin{enumerate}[label=(\roman*), leftmargin=2.2em]
   \item He, Mao, Furtula, and Zhang~\cite{HeMaoFurtulaZhang2026} investigated $\HT(T)$ on trees, derived closed-form expressions for bistars and brooms, and proved lower bounds in terms of the Harary index and second generalized Wiener index, $\HT(T) \ge \frac{1}{2} H(T) + \frac{1}{2} W_2(T)$, while leaving open the identification of the extremal trees among all $n$-vertex trees.
   \item Orli\'c, Palacios, and Petojevi\'c~\cite{OrlicPalaciosPetojevic2026} analyzed broom graphs $B_{n,d}$ in detail, observing a cubic-to-quartic growth transition in $n$ as the handle length $d$ grows and verifying that all broom values lie below $\HT(P_n)$.
   \item Palacios and Petojevi\'c~\cite{PalaciosPetojevic2026} studied a restricted single-leaf transfer ($q = 1$) at the endpoint of an attached path of length $k$ under the size restriction $n \ge 2k + 2$, providing partial evidence toward path maximality on trees.
+  \item Tamura, Palacios, and Petojevi\'c~\cite{TamuraPalaciosPetojevic2026} established the general decomposition $\HT(G) = |E| R(G) + A(G)$ into a Kirchhoff-index term and a resistance-asymmetry term via Tetali's formula, used it to prove that the star $S_n$ uniquely minimizes $\HT(T)$ among $n$-vertex trees, and derived closed-form expressions for the asymmetry term and $\HT(P_n)$ on path graphs.
   \item Most recently, Palacios, Tamura, Wiberg, and Petojevi\'c~\cite{PalaciosTamuraWibergPetojevic2026} proved $\HT(T) \ge W_2(T)$ on trees, established that $K_n$ uniquely minimizes $\HT(G)$ over \emph{all} connected $n$-vertex graphs, disproved global maximization by $P_n$ over general graphs via lollipop graphs ($L(6,4)$ gives $\HT(L(6,4)) = 224 > 223 = \HT(P_6)$), and explicitly highlighted that maximization of $\HT(T)$ by the path $P_n$ over all $n$-vertex trees remains open~\cite[Section~3]{PalaciosTamuraWibergPetojevic2026}.
 \end{enumerate}
 
-The purpose of this paper is to give a complete, unconditional, and elementary resolution of \emph{both} open tree extremality problems---minimization by the star $S_n$ and maximization by the path $P_n$, with exact characterizations of equality---and to supplement the human-readable proofs with a standalone, axiom-clean formalization in the Lean~4 theorem prover.
+The main new contribution of this paper is an unconditional, elementary proof of the open \emph{Path-Maximizer Conjecture} ($\HT(T) \le \HT(P_n)$ for all $n$-vertex trees, with equality iff $T \cong P_n$). To keep both the exposition and our standalone Lean~4 formalization completely self-contained from first principles, we also include harmonic-equation proofs of the tree Wiener--Transmission Gini decomposition and the star minimization bound (strengthened by the sharp non-star gap $\HT(T) \ge \HT(S_n) + (n - 3)$ for $n \ge 4$), as well as a two-step endpoint-peeling derivation of the path closed forms; priority for the Kirchhoff--asymmetry decomposition, star minimization on trees, and the path closed form belongs to Tamura, Palacios, and Petojevi\'c~\cite{TamuraPalaciosPetojevic2026}.
 
 \subsection{Main results}
 
@@ -108,9 +109,9 @@ and summing over all unordered vertex pairs yields the exact identity
 \end{equation}
 \end{theorem}
 
-In Proposition~\ref{prop:general-decomp} we also record the extension of~\eqref{eq:HT-decomp} to arbitrary finite connected graphs via Tetali's resistance formula: $\HT(G) = |E| R(G) + \frac{1}{2}\sum_{\{u,v\}} |R_{\deg}(u) - R_{\deg}(v)|$, where $R_{\deg}(u) = \sum_{x \in V} \deg_G(x) R_{ux}$. This splits $\HT(G)$ transparently into its symmetric electrical baseline $|E| R(G)$ and a nonnegative centrality-dispersion term; on regular graphs and vertex-transitive graphs the dispersion vanishes identically, while on trees it specializes (as established directly from first principles in Section~\ref{sec:decomp}) to $G(\pi_T)$.
+In Proposition~\ref{prop:general-decomp} we also record the general-graph resistance-asymmetry identity of Tamura, Palacios, and Petojevi\'c~\cite{TamuraPalaciosPetojevic2026} via Tetali's resistance formula: $\HT(G) = |E| R(G) + \frac{1}{2}\sum_{\{u,v\}} |R_{\deg}(u) - R_{\deg}(v)|$, where $R_{\deg}(u) = \sum_{x \in V} \deg_G(x) R_{ux}$. On regular and vertex-transitive graphs the dispersion vanishes identically, while on trees it specializes (as established directly from first principles in Section~\ref{sec:decomp}) to $G(\pi_T)$.
 
-Equipped with Theorem~\ref{thm:decomposition}, our second main theorem settles the Star-Minimizer Conjecture unconditionally and establishes the exact minimum gap to non-star trees.
+Equipped with Theorem~\ref{thm:decomposition}, our second theorem recovers the Star-Minimizer Theorem of~\cite{TamuraPalaciosPetojevic2026} directly from~\eqref{eq:HT-decomp} and establishes the exact minimum gap to non-star trees.
 
 \begin{theorem}[Unconditional Star-Minimizer Theorem]\label{thm:star-min}
 Let $T$ be a finite tree on $n \ge 2$ vertices, and let $S_n$ denote the $n$-vertex star graph. Then
@@ -245,7 +246,7 @@ and summing over all $\{u, v\} \subset V$ yields $\HT(T) = (n - 1) W(T) + G(\pi_
 
 Although our main theorems concern trees, the same algebra yields an instructive decomposition on arbitrary finite connected graphs.
 
-\begin{proposition}[General-graph Kirchhoff--centrality decomposition]\label{prop:general-decomp}
+\begin{proposition}[General-graph Kirchhoff--asymmetry decomposition~\cite{TamuraPalaciosPetojevic2026}]\label{prop:general-decomp}
 Let $G = (V, E)$ be a finite connected graph with $|E| = m$ edges, pairwise effective resistances $R_{uv}$, Kirchhoff index $R(G) = \sum_{\{u,v\}} R_{uv}$, and degree-weighted resistance centrality $R_{\deg}(u) := \sum_{x \in V} \deg_G(x) R_{ux}$. Then for all $u, v \in V$,
 \[
 \max\bigl(\E_u T_v,\, \E_v T_u\bigr) = m R_{uv} + \frac{1}{2} |R_{\deg}(u) - R_{\deg}(v)|,
@@ -266,14 +267,14 @@ using $\sum_{x \in V} \deg_G(x) = 2m$. Taking $\max(\E_u T_v, \E_v T_u)$ and sum
 \end{proof}
 
 \begin{remark}
-Equation~\eqref{eq:general-decomp} immediately illuminates two phenomena observed in~\cite{OrlicPalaciosPetojevic2026, PalaciosTamuraWibergPetojevic2026}:
+Equation~\eqref{eq:general-decomp} immediately illuminates two phenomena observed in~\cite{OrlicPalaciosPetojevic2026, TamuraPalaciosPetojevic2026, PalaciosTamuraWibergPetojevic2026}:
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
   \item Every connected $n$-vertex graph satisfies $\HT(G) \ge m R(G)$ with equality if and only if $R_{\deg}(u)$ is constant across $V$ (in particular on $K_n$, where $m R(K_n) = \frac{1}{2} n(n-1)^2$).
   \item On a broom graph $B_{n,d}$ (a path of length $d$ with $n - d$ leaves attached at one end), when $d = O(1)$ both $(n-1)W(B_{n,d})$ and $G(\pi_{B_{n,d}})$ have order $\Theta(n^3)$, whereas as $d$ grows linearly in $n$ both terms scale as $\Theta(n^4)$.
 \end{enumerate}
 \end{remark}
 
-\section{Unconditional Proof of the Star-Minimizer Conjecture}\label{sec:star}
+\section{Harmonic Proof of the Star-Minimizer Theorem and Non-Star Gap}\label{sec:star}
 
 In this section we prove Theorem~\ref{thm:star-min}. We begin by recording the closed-form invariants of the star graph $S_n$ ($n \ge 2$), consisting of a center vertex $r$ adjacent to $n - 1$ leaves.
 
@@ -506,7 +507,7 @@ Let $p, q, r \in \N$ and $n = r + p + q$, with $\alpha_i, \beta_j, \gamma_k$ giv
   \item \textbf{Tail-dominance identity:} For all integers $0 \le a \le p$ and $0 \le b \le q$,
   \begin{align}\label{eq:tail-dom}
   &\sum_{k = a + b + 1}^{p + q} \gamma_k - \sum_{i = a + 1}^p \alpha_i - \sum_{j = b + 1}^q \beta_j \nonumber\\
-  &\qquad = (p - a)(q - b)(r + a + b - 2) + a(p - a)(p - a + 1) + b(q - b)(q - b + 1).
+  &\qquad = (pq - ab)(r - p - q - 2) + a(a + 1)(q - b) + b(b + 1)(p - a).
   \end{align}
   \item \textbf{Prefix-dominance identity:} For all integers $0 \le a \le p$ and $0 \le b \le q$,
   \begin{align}\label{eq:prefix-dom}
@@ -521,7 +522,7 @@ Using the standard closed forms $\sum_{m=1}^M m = \frac{1}{2}M(M + 1)$ and $\sum
 \[
 \sum_{m=1}^M m(C + m - 1) = \frac{M(M + 1)}{6}\bigl(3C + 2M - 2\bigr).
 \]
-Applying this formula with $(M, C) = (p + q, r - p - q)$, $(p, r + q - p)$, and $(q, r + p - q)$ immediately yields~\eqref{eq:full-sum} as a polynomial identity in $(p, q, r)$. Similarly, evaluating $\sum_{m=1}^{a+b} \gamma_m$, $\sum_{m=1}^a \alpha_m$, and $\sum_{m=1}^b \beta_m$ establishes~\eqref{eq:prefix-dom} identically, and subtracting~\eqref{eq:prefix-dom} from~\eqref{eq:full-sum} gives~\eqref{eq:tail-dom} (verification is pure polynomial ring arithmetic; see \texttt{MergeAlgebra.lean}).
+Applying this formula with $(M, C) = (p + q, r - p - q)$, $(p, r + q - p)$, and $(q, r + p - q)$ immediately yields~\eqref{eq:full-sum} as a polynomial identity in $(p, q, r)$. Similarly, evaluating $\sum_{m=1}^{a+b} \gamma_m$, $\sum_{m=1}^a \alpha_m$, and $\sum_{m=1}^b \beta_m$ establishes~\eqref{eq:prefix-dom} identically, and adding~\eqref{eq:prefix-dom} to~\eqref{eq:full-sum} gives~\eqref{eq:tail-dom} (equivalently, \texttt{tail\_gamma\_sub\_alpha\_beta} in \texttt{MergeAlgebra.lean} parameterized by the tail counts $a' = p - a$ and $b' = q - b$, noting $(p - a)b + (q - b)p = pq - ab$).
 \end{proof}
 
 \begin{theorem}[Universal piecewise-linear lower bound]\label{thm:universal-bound}
@@ -551,7 +552,7 @@ The linear $z$-terms cancel, and by~\eqref{eq:full-sum} the constant difference 
 &\quad \ge \sum_{k = a + b + 1}^{p + q} (\gamma_k - z) - \sum_{i = a + 1}^p (\alpha_i - z) - \sum_{j = b + 1}^q (\beta_j - z)
 = \sum_{k = a + b + 1}^{p + q} \gamma_k - \sum_{i = a + 1}^p \alpha_i - \sum_{j = b + 1}^q \beta_j,
 \end{align*}
-because $(p + q - a - b) - (p - a) - (q - b) = 0$. By Lemma~\ref{lem:poly-identities}(ii), this tail combination equals $(p - a)(q - b)(r + a + b - 2) + a(p - a)(p - a + 1) + b(q - b)(q - b + 1) \ge 0$ (since $r \ge 2$, $a \le p$, $b \le q$). Hence $f(z) \ge -pq|r - p - q - 2|$.
+because $(p + q - a - b) - (p - a) - (q - b) = 0$. By Lemma~\ref{lem:poly-identities}(ii), this tail combination equals $(pq - ab)(r - p - q - 2) + a(a + 1)(q - b) + b(b + 1)(p - a) \ge 0$ (since $r \ge p + q + 2$, $0 \le a \le p$, and $0 \le b \le q$ give $pq - ab \ge 0$). Hence $f(z) \ge -pq|r - p - q - 2|$.
 
 \medskip
 \noindent\textbf{Regime 2: $p + 1 \le r \le p + q + 1$.} Use the dual identity $|w| = 2\max(0, w) - w$:
@@ -757,12 +758,14 @@ Running \texttt{lake build} and \texttt{lake env lean HittingTimeIndex/\allowbre
 }
 
 \section*{Acknowledgements}
+The author is sincerely grateful to Professor Jos\'e Luis Palacios for bringing reference~\cite{TamuraPalaciosPetojevic2026} to the author's attention and for catching a transcription error in an earlier statement of equation~\eqref{eq:tail-dom}.
+
 During the preparation of this work, the author used \textbf{Antigravity v2.35.2 powered by Gemini~4 Carbon (High)} (Google DeepMind) to assist with literature synthesis, exploratory symbolic computations (including identification of the $n = 36$ counterexample in Proposition~\ref{prop:n36-counterexample}), Lean~4 formal proof code generation, and \LaTeX{} manuscript drafting and language editing. The author directed all research objectives, problem formulation, and mathematical methodology, independently reviewed and verified every mathematical proof, calculation, and Lean~4 formalization (all formal proofs being additionally machine-checked by the Lean~4 kernel with zero \texttt{sorry} axioms), and assumes full responsibility for the accuracy, originality, and integrity of the entire work.
 
 \section*{Declarations}
 
 \subsection*{Data and Code Availability}
-No empirical datasets were generated or analyzed. The complete, self-contained Lean~4 + Mathlib source code (\texttt{HittingTimeIndex/}) and axiom audit log (\texttt{AXIOM\_AUDIT.log}) are openly available at \url{https://github.com/yingchen066/hitting-time-index-lean} and permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24574394}.
+No empirical datasets were generated or analyzed. The complete, self-contained Lean~4 + Mathlib source code (\texttt{HittingTimeIndex/}) and axiom audit log (\texttt{AXIOM\_AUDIT.log}) are openly available at \url{https://github.com/yingchen066/hitting-time-index-lean}, independently verified on the Palomar Registry at \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000007}, and permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24574394}.
 
 \subsection*{Competing Interests}
 The author declares no competing financial or non-financial interests.
@@ -836,6 +839,11 @@ Mathematics \textbf{14} (2026), no.~14, 2525, \texttt{https://doi.org/10.3390/ma
 J.~L.~Palacios, S.~Tamura, J.~Wiberg, and A.~Petojevi\'c,
 \emph{The hitting time index: bounds, a sharp threshold, the proof of a conjecture and the disproof of another conjecture},
 preprint, November 2026, \texttt{arXiv:2611.34295v1}.
+
+\bibitem{TamuraPalaciosPetojevic2026}
+S.~Tamura, J.~L.~Palacios, and A.~Petojevi\'c,
+\emph{A decomposition of the hitting time index using the Kirchhoff index and an asymmetry term},
+preprint, October 2026, \texttt{arXiv:2610.05663}.
 
 \bibitem{Tetali1991}
 P.~Tetali,
