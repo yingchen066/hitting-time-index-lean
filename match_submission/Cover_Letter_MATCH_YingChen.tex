@@ -1,12 +1,13 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.92in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.7em}
+\setlength{\parskip}{0.55em}
+\emergencystretch=1.5em
 \pagestyle{empty}
 
 \begin{document}
@@ -17,35 +18,33 @@ Email: \texttt{yingchen066@gmail.com}\\
 ORCID: \texttt{0009-0006-1483-7524}
 
 \vspace{0.4em}
-November 27, 2026
+December 7, 2026
 
 \vspace{0.4em}
 \textbf{Prof.\ Ivan Gutman}, Editor-in-Chief\\
 \textbf{Prof.\ Boris Furtula}, Managing Editor\\
-\textit{MATCH Communications in Mathematical and in Computer Chemistry}\\
+\textit{MATCH Commun.\ Math.\ Comput.\ Chem.}\\
 Faculty of Science, University of Kragujevac, Serbia (\texttt{match@pmf.kg.ac.rs})
 
 \vspace{0.4em}
-\textbf{Subject:} Submission of camera-ready manuscript: \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Hitting Time Index''} (Standard free-of-charge publication)
+\textbf{Subject:} Updated manuscript for Paper~53726: \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Hitting Time Index''} (Standard free-of-charge publication)
 
 \vspace{0.4em}
 Dear Professor Gutman and Professor Furtula,
 
-I am pleased to submit the enclosed camera-ready manuscript, \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Hitting Time Index''}, prepared strictly in the official \textit{MATCH} \LaTeX{} template (both \texttt{.pdf} and \texttt{.tex} source attached), for consideration for regular (free-of-charge) publication in \textit{MATCH Communications in Mathematical and in Computer Chemistry}.
+Please find enclosed an updated version of our camera-ready manuscript, \textit{``Exact Wiener--Transmission Decomposition and Complete Tree Extremality for the Hitting Time Index''} (\textbf{ms.\ no.\ 53726}, received November 27, 2026), prepared strictly in the official \textit{MATCH} \LaTeX{} template (both \texttt{.pdf} and \texttt{.tex} source attached), for consideration for regular (free-of-charge) publication in \textit{MATCH Commun.\ Math.\ Comput.\ Chem.}
 
-In \textit{MATCH} \textbf{93} (2025) 499--507, Palacios introduced the random-walk hitting time index $\mathrm{HT}(G) = \sum_{\{u,v\} \subset V(G)} \max(\mathbb{E}_u T_v, \mathbb{E}_v T_u)$ as a probabilistic molecular descriptor. Subsequent investigations by He, Mao, Furtula, and Zhang (\textit{J.\ Math.\ Chem.}\ \textbf{64} (2026) \#7), Orli\'c, Palacios, and Petojevi\'c (\textit{AppliedMath} \textbf{6} (2026) \#93), Palacios and Petojevi\'c (\textit{Mathematics} \textbf{14} (2026) \#2525), and Palacios, Tamura, Wiberg, and Petojevi\'c (\texttt{arXiv:2611.34295}, November 2026) established bounds and formulas for special graph families while leaving open the complete characterization of both extremal trees among all $n$-vertex trees: minimization by the star $S_n$ and maximization by the path $P_n$.
-
-The submitted manuscript resolves both open tree extremality problems unconditionally for every $n \ge 1$ and evaluates $\mathrm{HT}(T)$ as a molecular structure descriptor for alkanes:
+Following helpful correspondence with Professor Jos\'e Luis Palacios and our own line-by-line referee audit of the manuscript against our machine-checked Lean~4 formalization, we have made the following corrections and clarifications before refereeing progresses further:
 \begin{enumerate}
-  \item \textbf{Exact Wiener--Transmission Gini Decomposition (Theorem~1):} Directly from the first-step Markov harmonic equations, we prove $\mathrm{HT}(T) = (n - 1) W(T) + G(\pi_T)$, where $G(\pi_T) = \sum_{\{u,v\}} |\pi_T(u) - \pi_T(v)|$ is the unnormalized Gini mean difference of vertex transmissions.
-  \item \textbf{Unconditional Star-Minimizer and Path-Maximizer Theorems (Theorems~2 \& 3):} We prove $\mathrm{HT}(S_n) \le \mathrm{HT}(T) \le \mathrm{HT}(P_n)$ with exact equality iff $T \cong S_n$ and $T \cong P_n$, respectively, uncover an $n = 36$ counterexample showing that $G(\pi_T)$ is \emph{not} monotone under centroid leaf-merging ($\Delta G = -10 < 0$), and derive exact quartic closed forms on $P_n$.
-  \item \textbf{Isomer-Discriminating Power on Alkanes (Section~6):} Across constitutional isomers of alkanes ($\mathrm{C}_n\mathrm{H}_{2n+2}$), $\mathrm{HT}(T)$ is uniquely maximized by normal alkanes, splits all Wiener-degenerate pairs in heptanes and octanes to achieve \textbf{$18/18$ complete isomer discrimination across all octanes ($\mathrm{C_8H_{18}}$)} (and $23/23$ across all $8$-vertex trees), and raises isomer discrimination in nonanes from $16/35$ ($W$) to $30/35$ and in decanes from $40/75$ ($W$) to $68/75$.
-  \item \textbf{Machine-Checked Verification in Lean~4:} Every mathematical theorem in Sections~1--5 ($4{,}587$ lines of Lean~4 + Mathlib code) has been formally verified from first principles with zero \texttt{sorry} placeholders and zero custom axioms, openly available at \url{https://github.com/yingchen066/hitting-time-index-lean} (permanent archive DOI: \url{https://doi.org/10.5281/zenodo.24574394}).
+  \item \textbf{Priority and Literature Attribution (\texttt{arXiv:2610.05663}):} Added the October 2026 preprint of Tamura, Palacios, and Petojevi\'c (\texttt{arXiv:2610.05663}), clearly crediting their priority for the general Kirchhoff--asymmetry decomposition, star minimization on trees, and path closed forms, while framing the unconditional Path-Maximizer Theorem on trees (Theorem~3) and the alkane isomer-discrimination study (Section~6) as our main new contributions within a self-contained exposition.
+  \item \textbf{Correction of Transcription Error in Eq.~(16) (Lemma~5):} Fixed the sign/indexing transcription slip in the tail polynomial identity (replacing the earlier erroneous right-hand side with $(pq - ab)(r - p - q - 2) + a(a + 1)(q - b) + b(b + 1)(p - a)$ and correcting ``subtracting'' to ``adding'' in its proof), matching the already-verified Lean~4 identity \texttt{tail\_\allowbreak gamma\_\allowbreak sub\_\allowbreak alpha\_\allowbreak beta} in \texttt{MergeAlgebra.lean}. Professor Palacios is gratefully acknowledged for catching this slip.
+  \item \textbf{Gini Non-Monotonicity Counterexamples (Proposition~4):} Corrected the earlier claim that $n = 36$ is the smallest order where the centroid-extraction pendant-path merge of Section~5 decreases $G(\pi_T)$. Exhaustive verification across all $81{,}134$ trees with $4 \le n \le 17$ shows that under the Section~5 centroid-extraction merge rule (Case~1: deepest non-centroid branching vertex; Case~2: two shortest arms of a spider) the true minimum order is $n = 18$, achieved by the five-arm centroid spider $S(1,1,5,5,5)$ ($\Delta G = -8 < 0$, $\Delta\mathrm{HT} = +247 > 0$); Proposition~4 now presents both $S(1,1,5,5,5)$ (Case~2) and the subcubic $36$-vertex tree $T_{36}$ (Case~1, $\Delta G = -10 < 0$).
+  \item \textbf{Numerical, Notation, and Formalization Accuracy:} Fixed the isopentane value in Section~6 from $88$ to its exact value $\mathrm{HT} = 92$, defined $W_2(T)$ and $L(6,4)$ explicitly, justified the unified floor rewriting of the path closed forms, fixed bibliographic titles and removed one uncited entry, and updated Section~7 to reflect the current Lean~4 toolchain (\texttt{v4.36.0}, $4{,}615$ lines), exact scope of formal verification, and independent Palomar Registry entry (\url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000007}).
 \end{enumerate}
 
-This manuscript is original, has not been published previously, and is not under consideration by any other journal. All references have been verified and formatted alphabetically according to \textit{MATCH} guidelines. During the preparation of this work, the author used Antigravity v2.35.2 powered by Gemini~4 Carbon (High) (Google DeepMind) to assist with literature synthesis, symbolic computations, Lean~4 formal proof code generation, and \LaTeX{} manuscript drafting and language editing; the author directed all research objectives and methodology, independently reviewed and verified all proofs and formal code, and assumes full responsibility for the entire manuscript.
+The main mathematical theorems and Lean~4 proofs are completely unchanged in validity. This manuscript is original, has not been published previously, and is not under consideration by any other journal. All references have been verified and formatted alphabetically according to \textit{MATCH} guidelines. During the preparation of this work, the author used Antigravity v2.35.2 powered by Gemini~4 Carbon (High) (Google DeepMind) to assist with literature synthesis, symbolic computations, Lean~4 formal proof code generation, and \LaTeX{} manuscript drafting and language editing; the author directed all research objectives and methodology, independently reviewed and verified all proofs and formal code, and assumes full responsibility for the entire manuscript.
 
-Thank you very much for your time and consideration.
+Thank you very much for your patience, time, and consideration.
 
 Sincerely,
 
